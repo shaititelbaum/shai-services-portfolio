@@ -1,0 +1,68 @@
+name: CI/CD — Security Scan, Integrity Check & Deploy to shai.services
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  security-and-validate:
+    name: Gitleaks Secret Scan & Asset Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan git history for leaked secrets (Gitleaks)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --verbose
+
+      - name: Verify all referenced local assets exist & CNAME is valid
+        run: |
+          python3 - <<'EOF'
+          import os, re
+          html = open("index.html").read()
+          refs = re.findall(r'(?:src|href|data-lightbox-src)="(assets/[^"]+)"', html)
+          missing = [r for r in set(refs) if not os.path.exists(r)]
+          assert not missing, f"Missing referenced assets: {missing}"
+          assert open("CNAME").read().strip() == "shai.services", "Invalid CNAME"
+          print(f"Verified {len(set(refs))} local asset references + CNAME (shai.services).")
+          EOF
+
+  deploy:
+    name: Deploy to GitHub Pages (shai.services)
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: security-and-validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

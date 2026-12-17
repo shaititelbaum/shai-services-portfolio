@@ -1,0 +1,205 @@
+/* ==========================================================================
+   shai.services — Interactive Tabs, Lightbox Gallery, SRE CLI & GitHub Stats
+   ========================================================================== */
+
+(() => {
+  // 1. Project Card Tabs
+  document.querySelectorAll(".project-card").forEach((card) => {
+    const buttons = card.querySelectorAll(".tab-btn");
+    const panels = card.querySelectorAll(".tab-panel");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        panels.forEach((p) => p.classList.toggle("active", p.dataset.panel === target));
+      });
+    });
+  });
+
+  // 2. Lightbox Gallery (grouped per project, keyboard navigable)
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCaption = document.getElementById("lb-caption");
+  const lbCounter = document.getElementById("lb-counter");
+  let activeItems = [];
+  let activeIndex = 0;
+
+  function renderLightbox() {
+    if (!activeItems.length) return;
+    const item = activeItems[activeIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.caption;
+    lbImg.style.background = item.light ? "#f8fafc" : "#0b1120";
+    lbCaption.textContent = item.caption;
+    lbCounter.textContent = `${activeIndex + 1} / ${activeItems.length}`;
+  }
+
+  function openLightbox(items, idx) {
+    activeItems = items;
+    activeIndex = idx;
+    renderLightbox();
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(delta) {
+    if (!activeItems.length) return;
+    activeIndex = (activeIndex + delta + activeItems.length) % activeItems.length;
+    renderLightbox();
+  }
+
+  document.querySelectorAll(".project-card").forEach((card) => {
+    const triggers = Array.from(card.querySelectorAll("[data-lightbox-src]"));
+    const items = triggers.map((el) => ({
+      src: el.dataset.lightboxSrc,
+      caption: el.dataset.lightboxCaption || "",
+      light: el.classList.contains("light-diagram"),
+    }));
+    triggers.forEach((el, idx) => {
+      el.addEventListener("click", () => openLightbox(items, idx));
+    });
+  });
+
+  document.getElementById("lb-close")?.addEventListener("click", closeLightbox);
+  document.getElementById("lb-prev")?.addEventListener("click", () => stepLightbox(-1));
+  document.getElementById("lb-next")?.addEventListener("click", () => stepLightbox(1));
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox?.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  // 3. Interactive SRE Terminal (`shai@smpi:~$`)
+  const termOut = document.getElementById("term-output");
+  const termInput = document.getElementById("term-input");
+
+  const COMMANDS = {
+    help: () =>
+      `Available commands:\n` +
+      `  <span class="term-cyan">whoami</span>            Engineer profile & location\n` +
+      `  <span class="term-cyan">certs --verify</span>    Active certifications (AWS SAA, CKA, RHCSA)\n` +
+      `  <span class="term-cyan">projects --status</span> Health summary of all 3 flagship repos\n` +
+      `  <span class="term-cyan">stack</span>             Core DevOps / SRE / Cloud toolchain\n` +
+      `  <span class="term-cyan">uptime</span>            Homelab NAS & edge reliability stats\n` +
+      `  <span class="term-cyan">contact</span>           Email, LinkedIn, GitHub & Credly\n` +
+      `  <span class="term-cyan">clear</span>             Clear terminal buffer`,
+    whoami: () =>
+      `<span class="term-cyan">Shai Tsvi Titelbaum</span> — DevOps & Cloud Infrastructure Engineer\n` +
+      `Location:   Yavne, Israel (il-central-1)\n` +
+      `Background: ORT Singalovsky DevOps (90 avg, 96 final project)\n` +
+      `            Former Technical Field Ops (RT Aerostat Systems) & IDF Combat Squad Leader\n` +
+      `Focus:      Linux Internals, Kubernetes/GitOps, Modular Terraform, Observability & FinOps`,
+    "certs --verify": () =>
+      `[VERIFIED] <span class="term-amber">AWS Certified Solutions Architect – Associate (SAA-C03)</span>\n` +
+      `[VERIFIED] <span class="term-cyan">Certified Kubernetes Administrator (CKA)</span>\n` +
+      `[VERIFIED] <span class="term-cyan">Red Hat Certified System Administrator (RHCSA)</span>\n` +
+      `[IN_PROG ] Certified Kubernetes Security Specialist (CKS)\n` +
+      `<span class="term-muted">Credly: https://www.credly.com/users/shai-tsvi-titelbaum</span>`,
+    certs: () => COMMANDS["certs --verify"](),
+    "projects --status": () =>
+      `PROJECT                         LAYER                 STATUS     KEY METRIC\n` +
+      `dogops-{infra,gitops,app}       AWS EKS + ArgoCD      <span class="term-cyan">HEALTHY</span>    6/6 Apps Synced · Grade 96\n` +
+      `pi-edge-homelab-iac             Bare-Metal + Ansible  <span class="term-cyan">HEALTHY</span>    891 us Local IOPS · 13.9w NAS\n` +
+      `smarthome-iot-aws-pipeline      ESP32-S3 -> AWS       <span class="term-cyan">HEALTHY</span>    4 Nodes · 128 Entities · $0 LocalStack`,
+    projects: () => COMMANDS["projects --status"](),
+    stack: () =>
+      `Cloud & IaC:      AWS (EKS, VPC, RDS, Kinesis, DynamoDB, S3, IAM, SSM, CW), Terraform, Terragrunt, Ansible\n` +
+      `K8s & GitOps:     Kubernetes, ArgoCD, Helm, Karpenter, KEDA, External Secrets Operator, Docker\n` +
+      `Observability:    Prometheus, Grafana, Tempo (OTel), Node Exporter, cAdvisor, CloudWatch, Slack\n` +
+      `Security & Net:   Gitleaks, Checkov, Tailscale, WireGuard, iptables NAT, systemd, Cloudflare WAF\n` +
+      `Automation:       Python (boto3, asyncio), Bash, GitHub Actions CI/CD, ESPHome (ESP-IDF)`,
+    uptime: () =>
+      `smpi (Raspberry Pi 5 8GB)  | local mmcblk0 read wait: <span class="term-cyan">891 us (&lt;1ms)</span> | UPS: 1000VA/600W\n` +
+      `TNAS-41C0 (3.7TB RAID+SSD) | uptime: <span class="term-cyan">13.9 weeks</span> | Frigate NVR write: ~350 io/s @ 9-14ms\n` +
+      `Backup Tier 3              | 1TB SanDisk Extreme Cold USB SSD + mountpoint -q guard`,
+    contact: () =>
+      `Email:    <span class="term-cyan">shaittitelbaum@gmail.com</span>\n` +
+      `GitHub:   https://github.com/shaititelbaum\n` +
+      `LinkedIn: https://linkedin.com/in/shaititelbaum\n` +
+      `Credly:   https://www.credly.com/users/shai-tsvi-titelbaum`,
+  };
+
+  function runCommand(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    if (cmd.toLowerCase() === "clear") {
+      termOut.innerHTML = "";
+      return;
+    }
+    const handler = COMMANDS[cmd.toLowerCase()];
+    const resp = handler
+      ? handler()
+      : `<span class="term-amber">zsh: command not found: ${cmd.replace(/[<>&]/g, "")}</span> — try <span class="term-cyan">help</span>`;
+    const block = document.createElement("div");
+    block.style.marginBottom = "12px";
+    block.innerHTML =
+      `<span class="term-prompt">shai@smpi</span>:<span class="term-cyan">~</span>$ <span class="term-cmd">${cmd.replace(/[<>&]/g, "")}</span>\n${resp}`;
+    termOut.appendChild(block);
+    termOut.scrollTop = termOut.scrollHeight;
+  }
+
+  document.querySelectorAll(".cmd-chip").forEach((chip) => {
+    chip.addEventListener("click", () => runCommand(chip.dataset.cmd));
+  });
+
+  termInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      runCommand(termInput.value);
+      termInput.value = "";
+    }
+  });
+
+  // Boot initial output in terminal
+  if (termOut) {
+    runCommand("projects --status");
+  }
+
+  // 4. Copy Email with Toast Notification
+  const toast = document.getElementById("toast");
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+  }
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("shaittitelbaum@gmail.com");
+        showToast("Copied shaittitelbaum@gmail.com to clipboard");
+      } catch {
+        window.location.href = "mailto:shaittitelbaum@gmail.com";
+      }
+    });
+  });
+
+  // 5. Live GitHub Repo Last-Updated Telemetry (Zero-cost public API with silent fallback)
+  document.querySelectorAll("[data-gh-repo]").forEach(async (el) => {
+    const repo = el.dataset.ghRepo;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const updated = new Date(data.pushed_at).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+      el.textContent = `Updated ${updated} · ${data.language || "IaC"}`;
+    } catch {
+      // Graceful fallback — keep static text
+    }
+  });
+})();

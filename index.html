@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shai Tsvi Titelbaum — DevOps &amp; Cloud Infrastructure Engineer | shai.services</title>
+  <meta name="description" content="DevOps &amp; Cloud Infrastructure Engineer (AWS SAA-C03, CKA, RHCSA). Bare-metal Linux, AWS EKS &amp; ArgoCD GitOps, Modular Terraform, Prometheus/Grafana Observability, and Hardware-to-Cloud IoT Pipelines." />
+  <meta property="og:title" content="Shai Tsvi Titelbaum — DevOps &amp; Cloud Infrastructure Engineer" />
+  <meta property="og:description" content="From bare-metal Linux &amp; dual-mmWave hardware to AWS EKS, ArgoCD GitOps, and Modular Terraform. AWS SAA-C03 · CKA · RHCSA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shai.services" />
+  <meta property="og:image" content="https://shai.services/assets/images/cover-dogops.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Sticky Telemetry Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>shai.services</span>
+        <span class="brand-tag">OPERATIONAL</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#terminal">SRE CLI</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#background">Stack &amp; Experience</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-icon" href="https://github.com/shaititelbaum" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+        </a>
+        <a class="btn btn-icon" href="https://linkedin.com/in/shaititelbaum" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm" href="assets/docs/Shai_Tsvi_Titelbaum_CV.pdf" target="_blank" rel="noopener">
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span>DEVOPS &amp; CLOUD INFRASTRUCTURE ENGINEER · YAVNE, ISRAEL</span>
+            </div>
+            <h1>
+              Shai Tsvi Titelbaum<br />
+              <span class="gradient-text">From Raw Wires to AWS EKS.</span>
+            </h1>
+            <p class="hero-sub">
+              Hands-on DevOps &amp; SRE engineer certified in <strong>AWS SAA-C03</strong>, <strong>CKA</strong>, and <strong>RHCSA</strong>. I design reproducible Linux, Kubernetes, and AWS cloud infrastructure—backed by live Prometheus/Grafana telemetry, GitOps automation, FinOps guardrails, and zero-trust security.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#projects">Explore 3 Flagship Systems</a>
+              <a class="btn btn-secondary" href="assets/docs/Shai_Tsvi_Titelbaum_CV.pdf" target="_blank" rel="noopener">Download Public CV (PDF)</a>
+              <button class="btn btn-secondary" type="button" data-copy-email>Copy Email</button>
+            </div>
+            <div class="hero-meta">
+              <span>● AWS SAA-C03 · CKA · RHCSA</span>
+              <span>● ORT Singalovsky Honors (90 Avg / 96 Final)</span>
+              <span>● Open to Junior DevOps / SRE</span>
+            </div>
+          </div>
+
+          <!-- Interactive 3-Layer Infrastructure Stack -->
+          <aside class="topology-panel" aria-label="3-Layer Infrastructure Architecture">
+            <div class="topology-header">
+              <span>TOPOLOGY // 3 PRODUCTION SYSTEMS</span>
+              <span>CLICK TO INSPECT</span>
+            </div>
+            <div class="topology-stack">
+              <a href="#project-dogops" class="layer-card" style="--layer-color: #3b82f6;">
+                <div class="layer-top">
+                  <span class="layer-tag">Layer 3 · Cloud-Native K8s</span>
+                  <span class="layer-badge">Grade 96 · 6/6 Synced</span>
+                </div>
+                <div class="layer-title">DogOps — AWS EKS &amp; ArgoCD GitOps</div>
+                <div class="layer-desc">Terragrunt · EKS · Karpenter Spot · KEDA · ESO (IRSA) · Tempo</div>
+              </a>
+
+              <div class="layer-connector">▲ &nbsp; CI/CD · Terraform · GitOps · Zero-Trust &nbsp; ▼</div>
+
+              <a href="#project-pi-edge" class="layer-card" style="--layer-color: #10b981;">
+                <div class="layer-top">
+                  <span class="layer-tag">Layer 2 · Bare-Metal Linux &amp; SRE</span>
+                  <span class="layer-badge">891 µs IOPS · 13.9w Uptime</span>
+                </div>
+                <div class="layer-title">Pi-Edge Homelab IaC &amp; Observability</div>
+                <div class="layer-desc">Pi 5 + 3.7TB NFSv4 NAS · Ansible · systemd · Prometheus/Grafana</div>
+              </a>
+
+              <div class="layer-connector">▲ &nbsp; MQTT Edge Bus · S3 Glacier DR · Slack &nbsp; ▼</div>
+
+              <a href="#project-smarthome" class="layer-card" style="--layer-color: #f59e0b;">
+                <div class="layer-top">
+                  <span class="layer-tag">Layer 1 · Physical IoT → AWS Cloud</span>
+                  <span class="layer-badge">$0 LocalStack · 128 Entities</span>
+                </div>
+                <div class="layer-title">SmartHome Dual-Radar IoT &amp; AWS Pipeline</div>
+                <div class="layer-desc">4x ESP32-S3 mmWave · ESPHome · Kinesis · DynamoDB · S3 Glacier</div>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Telemetry KPI Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-val cyan">3 Certs</div>
+            <div class="kpi-label">AWS SAA-C03 · CKA · RHCSA (CKS in progress)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val blue">96 / 100</div>
+            <div class="kpi-label">DogOps AWS EKS &amp; ArgoCD Final Project</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val teal">891 µs</div>
+            <div class="kpi-label">Verified Pi 5 Local Storage Mean Read Latency</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val amber">$0.00 / mo</div>
+            <div class="kpi-label">Full LocalStack AWS Parity + FinOps Tiering</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Projects Showcase -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">01 // VERIFIED ENGINEERING CASE STUDIES</div>
+          <h2 class="section-title">Three Systems Spanning Hardware, Bare-Metal Linux &amp; Cloud-Native AWS</h2>
+          <p class="section-desc">
+            Every repository below is CI-verified (Gitleaks secret scanning, Terraform/Ansible/YAML linting) with real telemetry screenshots, architectural trade-offs, and sanitized production code. Click any image to inspect full-screen.
+          </p>
+        </div>
+
+        <div class="projects-stack">
+
+          <!-- PROJECT 1: SMARTHOME IOT AWS PIPELINE -->
+          <article id="project-smarthome" class="project-card" data-accent="amber">
+            <div class="project-top">
+              <div class="project-cover-wrap" data-lightbox-src="assets/images/cover-smarthome.jpg" data-lightbox-caption="SmartHome Dual-Radar IoT &amp; AWS Hybrid-Cloud Pipeline — Cover Overview">
+                <img src="assets/images/cover-smarthome.jpg" alt="SmartHome Dual-Radar IoT &amp; AWS Pipeline Cover" loading="eager" />
+                <span class="cover-zoom-pill">Click to inspect gallery</span>
+              </div>
+              <div>
+                <div class="project-badges">
+                  <span class="pill pill-amber">Hardware-to-Cloud · AWS SAA</span>
+                  <span class="pill">Nov – Dec 2026</span>
+                  <img class="ci-badge" src="https://github.com/shaititelbaum/smarthome-iot-aws-pipeline/actions/workflows/ci.yml/badge.svg" alt="SmartHome CI Status" />
+                </div>
+                <h3 class="project-title">SmartHome Dual-Radar IoT Mesh &amp; AWS Hybrid-Cloud Pipeline</h3>
+                <p class="project-lead">
+                  Started with zero electronics background—wired 4 custom 3D-printed ESP32-S3 dual-mmWave radar + 24-bit I2S mic nodes from scratch and wrapped them in DRY Hardware-as-Code, local MQTT edge automation, and modular Terraform AWS streaming validated locally at $0.00 via LocalStack 4.0.
+                </p>
+                <div class="metrics-row">
+                  <span class="metric-chip"><strong>4 Nodes</strong> · 128 HA Entities</span>
+                  <span class="metric-chip"><strong>2× 256k baud</strong> Hardware UART</span>
+                  <span class="metric-chip"><strong>$0.00</strong> LocalStack 4.0 + SSM</span>
+                  <span class="metric-chip"><strong>7d → 30d → 90d</strong> S3 Glacier DR</span>
+                </div>
+                <div class="project-links">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/shaititelbaum/smarthome-iot-aws-pipeline" target="_blank" rel="noopener">View GitHub Repo →</a>
+                  <span class="gh-live-stat" data-gh-repo="shaititelbaum/smarthome-iot-aws-pipeline">Terraform · Python · ESPHome</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-tabs-bar" role="tablist">
+              <button class="tab-btn active" type="button" data-tab="overview">Architecture &amp; Impact</button>
+              <button class="tab-btn" type="button" data-tab="cases">Problem → Fix</button>
+              <button class="tab-btn" type="button" data-tab="gallery">Evidence Gallery (10)</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="overview">
+              <div class="highlights-grid">
+                <div class="highlight-box">
+                  <h4>DRY Hardware-as-Code (ESPHome)</h4>
+                  <p>One shared <code>common/dual-radar-base.yaml</code> blueprint via <code>packages:</code> + <code>substitutions:</code> powers all 4 ESP32-S3 nodes—fusing LD2450 multi-target X/Y tracking, LD2410C micro-motion/breathing gates (0.75m), and INMP441 I2S digital audio.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>MQTT → Kinesis, DynamoDB &amp; Slack</h4>
+                  <p>Mosquitto keeps local Home Assistant running offline (&lt;5 ms). Python <code>boto3</code> reads $0 AWS SSM Parameter Store config, streams ordered events (<code>PartitionKey=node_id</code>) to Kinesis, persists state in DynamoDB, and sends color-coded Slack cards only on high-signal events.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Modular Terraform &amp; DevSecOps CI</h4>
+                  <p>Reusable modules (<code>s3_dr</code>, <code>telemetry_pipeline</code>, <code>iam_ssm</code>) with CloudWatch throttling/error alarms, least-privilege IAM, 1-variable switch to real AWS (<code>il-central-1</code>), and GitHub Actions running Gitleaks, Checkov, and Terraform validate.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="cases">
+              <div class="case-list">
+                <div class="case-item">
+                  <h4>PIR Fails on Still/Sleeping Occupants → Dual-Radar Fusion</h4>
+                  <p>Paired LD2450 (3-target X/Y zone exclusion) with LD2410C (sub-mm breathing presence) over dual 256k-baud hardware UART buses—enabling camera-free elderly/health monitoring and true occupancy automation.</p>
+                </div>
+                <div class="case-item">
+                  <h4>4-Room Firmware Drift → DRY packages/substitutions</h4>
+                  <p>Eliminated 95+ lines of duplicated ESP-IDF YAML per node so every room declares only <code>node_name</code> and <code>friendly_name</code>.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Cloud Outages &amp; Silent Throttling → Edge MQTT + CloudWatch</h4>
+                  <p>Local MQTT absorbs WAN drops while CloudWatch alarms monitor Kinesis <code>WriteProvisionedThroughputExceeded</code> and DynamoDB <code>UserErrors</code>.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Surprise Dev Bills → $0 LocalStack + S3 Glacier Tiering</h4>
+                  <p>Full local AWS API parity at $0.00 during development plus automated S3 lifecycle transitions (Standard → IA at 7d → Glacier at 30d → Expire at 90d).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="gallery">
+              <div class="gallery-grid">
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-arch.png" data-lightbox-caption="End-to-End Hardware-to-Cloud Architecture (ESP32-S3 → MQTT → SSM/Kinesis/DynamoDB/S3)">
+                  <img src="assets/images/sh-arch.png" alt="SmartHome Architecture Diagram" loading="lazy" />
+                  <span class="gallery-caption">End-to-End Hardware-to-Cloud Architecture</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-workbench.jpg" data-lightbox-caption="Hands-On Bench Build — Wiring ESP32-S3, LD2450, LD2410C, External Antenna &amp; INMP441">
+                  <img src="assets/images/sh-workbench.jpg" alt="Hands-on Hardware Workbench" loading="lazy" />
+                  <span class="gallery-caption">Hands-On Wires-to-DevOps Bench Build</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-enclosure.jpg" data-lightbox-caption="Custom 3D-Printed ESP32-S3-N16R8 Dual-Radar Sensor Node">
+                  <img src="assets/images/sh-enclosure.jpg" alt="3D-Printed ESP32-S3 Node" loading="lazy" />
+                  <span class="gallery-caption">Custom 3D-Printed ESP32-S3 Node</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-floorplan-living.png" data-lightbox-caption="Deployment Topology: Living Room Security &amp; Exclusion Zones (LD2450 + I2S Mic)">
+                  <img src="assets/images/sh-floorplan-living.png" alt="Living Room Security Floor Plan" loading="lazy" />
+                  <span class="gallery-caption">Living Room Security &amp; Zone Exclusion</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-floorplan-bedroom.png" data-lightbox-caption="Deployment Topology: Camera-Free Elderly &amp; Health Monitoring (LD2410C Static Gates)">
+                  <img src="assets/images/sh-floorplan-bedroom.png" alt="Bedroom Elderly Care Floor Plan" loading="lazy" />
+                  <span class="gallery-caption">Camera-Free Elderly Health Monitoring</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-localstack-cli.png" data-lightbox-caption="$0 LocalStack Verification: SSM Parameter Store, Kinesis, DynamoDB Scan &amp; CloudWatch Alarms">
+                  <img src="assets/images/sh-localstack-cli.png" alt="LocalStack AWS CLI Output" loading="lazy" />
+                  <span class="gallery-caption">LocalStack CLI: SSM, Kinesis, DDB &amp; CW</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-slack-alerts.png" data-lightbox-caption="Real-Time Color-Coded #smarthome-alerts Slack Cards ([ACTIVE], [CRITICAL], [VOICE])">
+                  <img src="assets/images/sh-slack-alerts.png" alt="Color-Coded Slack Alert Cards" loading="lazy" />
+                  <span class="gallery-caption">Color-Coded #smarthome-alerts Cards</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-radar-ld2410.png" data-lightbox-caption="Live 24GHz mmWave Calibration: LD2410C Engineering Mode (1.53m Lock, Gates 0-8)">
+                  <img src="assets/images/sh-radar-ld2410.png" alt="LD2410C Engineering Mode" loading="lazy" />
+                  <span class="gallery-caption">Live LD2410C Gate 0–8 Calibration</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-ha-node1.png" data-lightbox-caption="Home Assistant Node 1 Live Presence, X/Y Coordinates &amp; Noise dB Telemetry">
+                  <img src="assets/images/sh-ha-node1.png" alt="Home Assistant Node 1 Dashboard" loading="lazy" />
+                  <span class="gallery-caption">Home Assistant Live Node 1 Telemetry</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/sh-lifecycle.png" data-lightbox-caption="S3 Disaster Recovery Lifecycle (7d IA → 30d Glacier → 90d Expire) &amp; CloudWatch Alarms">
+                  <img src="assets/images/sh-lifecycle.png" alt="S3 Glacier Lifecycle Diagram" loading="lazy" />
+                  <span class="gallery-caption">S3 Glacier DR Lifecycle &amp; Alarms</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: PI-EDGE HOMELAB IAC -->
+          <article id="project-pi-edge" class="project-card" data-accent="teal">
+            <div class="project-top">
+              <div class="project-cover-wrap" data-lightbox-src="assets/images/cover-pi-edge.jpg" data-lightbox-caption="Pi-Edge Homelab IaC — Bare-Metal Linux, Ansible &amp; Observability">
+                <img src="assets/images/cover-pi-edge.jpg" alt="Pi-Edge Homelab IaC Cover" loading="lazy" />
+                <span class="cover-zoom-pill">Click to inspect gallery</span>
+              </div>
+              <div>
+                <div class="project-badges">
+                  <span class="pill pill-teal">Bare-Metal Linux · RHCSA · Ansible</span>
+                  <span class="pill">Sep – Oct 2026</span>
+                  <img class="ci-badge" src="https://github.com/shaititelbaum/pi-edge-homelab-iac/actions/workflows/ci.yml/badge.svg" alt="Pi-Edge CI Status" />
+                </div>
+                <h3 class="project-title">Pi-Edge Homelab IaC — Bare-Metal Linux, Ansible &amp; Observability</h3>
+                <p class="project-lead">
+                  Reproducible Infrastructure-as-Code powering a 24/7 Raspberry Pi 5 (8GB) + 3.7TB TerraMaster NAS (RAID + 120GB SSD cache + 1TB Cold USB SSD) backed by a 1000VA/600W UPS—running 17+ containers, self-healing Linux networking, zero-trust Tailscale/WireGuard access, and Prometheus/Grafana telemetry.
+                </p>
+                <div class="metrics-row">
+                  <span class="metric-chip"><strong>891 µs</strong> Local Disk Read Wait</span>
+                  <span class="metric-chip"><strong>13.9 Weeks</strong> NAS Uptime</span>
+                  <span class="metric-chip"><strong>~350 io/s</strong> 24/7 Frigate NVR</span>
+                  <span class="metric-chip"><strong>0 Open</strong> WAN Ports</span>
+                </div>
+                <div class="project-links">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/shaititelbaum/pi-edge-homelab-iac" target="_blank" rel="noopener">View GitHub Repo →</a>
+                  <span class="gh-live-stat" data-gh-repo="shaititelbaum/pi-edge-homelab-iac">Ansible · Linux · Prometheus</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-tabs-bar" role="tablist">
+              <button class="tab-btn active" type="button" data-tab="overview">Architecture &amp; Impact</button>
+              <button class="tab-btn" type="button" data-tab="cases">Problem → Fix</button>
+              <button class="tab-btn" type="button" data-tab="gallery">Evidence Gallery (5)</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="overview">
+              <div class="highlights-grid">
+                <div class="highlight-box">
+                  <h4>3-Tier Hybrid Storage &amp; Cold DR</h4>
+                  <p>High-IOPS Postgres (<code>pgvecto-rs</code>) &amp; ML caches pinned to local Pi disk (&lt;1 ms); bulk photos, Nextcloud, Syncthing, and 7-day NVR video offloaded over NFSv4 to 3.7TB RAID + SSD cache; off-array cold backups on 1TB SanDisk USB SSD.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Ansible &amp; Self-Healing Networking</h4>
+                  <p>Idempotent <code>site.yml</code> manages <code>/etc/fstab</code>, <code>sysctl</code> IPv4 forwarding, custom <code>systemd</code> units, <code>mt7921u</code> kernel module recovery, <code>iptables</code> NAT masquerading, and Tailscale + WireGuard zero-trust VPN.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Observability-as-Code &amp; CI</h4>
+                  <p>Auto-provisioned Prometheus, dual Node Exporters (Pi + TerraMaster NAS), cAdvisor, and Grafana dashboards—gated on every PR by Gitleaks, yamllint, Ansible syntax check, Docker Compose validation, and ShellCheck.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="cases">
+              <div class="case-list">
+                <div class="case-item">
+                  <h4>Unmounted NFS Filling Root Disk → mountpoint -q Guard</h4>
+                  <p>Engineered <code>backup_to_nas.sh</code> to verify <code>mountpoint -q /mnt/nas_shai</code>, attempt safe auto-remount, abort cleanly on failure, and enforce 7-day pruning.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Hanging USB Wi-Fi Hotspot → systemd + modprobe Recovery</h4>
+                  <p>Built <code>hotspot.service</code> &amp; <code>fix_wifi.sh</code> to mask conflicting <code>dnsmasq</code>, reload <code>mt7921u</code>, unmanage <code>wlan1</code> in <code>nmcli</code>, and idempotently apply <code>iptables</code> NAT.</p>
+                </div>
+                <div class="case-item">
+                  <h4>ARM64 CPU Saturation on 5MP RTSP → Dual-Stream + tmpfs</h4>
+                  <p>Configured Frigate NVR to detect on 896×512 @ 5fps substream with <code>shm_size: 256mb</code> + RAM <code>tmpfs</code> while writing full-res streams straight to NFS.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Exposed Home Services → Zero-Trust Mesh &amp; Non-Root RBAC</h4>
+                  <p>Zero port forwarding via Tailscale + WireGuard, isolated NAS multi-user ACLs, and non-root UID isolation (UID 1000 / UID 999 <code>0700</code>).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="gallery">
+              <div class="gallery-grid">
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/pi-arch.png" data-lightbox-caption="Pi-Edge 3-Layer Architecture: Linux Networking, ARM64 Compute &amp; 3-Tier NAS Storage">
+                  <img src="assets/images/pi-arch.png" alt="Pi-Edge Architecture Diagram" loading="lazy" />
+                  <span class="gallery-caption">3-Layer Edge Infrastructure Architecture</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/pi-storage-tiering.png" data-lightbox-caption="3-Tier Storage Topology: <1ms Local Pi Disk → 3.7TB RAID+SSD NAS → 1TB Cold USB SSD">
+                  <img src="assets/images/pi-storage-tiering.png" alt="3-Tier Storage Topology" loading="lazy" />
+                  <span class="gallery-caption">3-Tier Hybrid Storage &amp; Cold Backup</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/pi-grafana-overview.jpg" data-lightbox-caption="Grafana Live Telemetry — Raspberry Pi 5 (smpi) CPU, RAM, Network &amp; NFS Mount">
+                  <img src="assets/images/pi-grafana-overview.jpg" alt="Grafana Pi 5 Overview" loading="lazy" />
+                  <span class="gallery-caption">Grafana: Pi 5 System Overview</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/pi-grafana-storage.jpg" data-lightbox-caption="Grafana Block Storage Proof — Local mmcblk0 at 891 µs (<1ms) Mean Read Wait">
+                  <img src="assets/images/pi-grafana-storage.jpg" alt="Grafana Pi 5 Local IOPS" loading="lazy" />
+                  <span class="gallery-caption">Grafana: Pi 5 Sub-1ms Local IOPS</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/pi-grafana-nas.jpg" data-lightbox-caption="Grafana NAS RAID Telemetry — Steady ~350 io/s Frigate NVR Writes at 9–14ms Latency">
+                  <img src="assets/images/pi-grafana-nas.jpg" alt="Grafana NAS RAID Telemetry" loading="lazy" />
+                  <span class="gallery-caption">Grafana: TerraMaster NAS RAID IOPS</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: DOGOPS AWS EKS & GITOPS -->
+          <article id="project-dogops" class="project-card" data-accent="blue">
+            <div class="project-top">
+              <div class="project-cover-wrap" data-lightbox-src="assets/images/cover-dogops.jpg" data-lightbox-caption="DogOps — Cloud-Native AWS EKS, Terraform/Terragrunt &amp; ArgoCD GitOps Platform (Grade 96)">
+                <img src="assets/images/cover-dogops.jpg" alt="DogOps AWS EKS &amp; GitOps Cover" loading="lazy" />
+                <span class="cover-zoom-pill">Click to inspect gallery</span>
+              </div>
+              <div>
+                <div class="project-badges">
+                  <span class="pill pill-blue">Cloud-Native K8s · CKA · Grade 96</span>
+                  <span class="pill">May – Jul 2026</span>
+                  <img class="ci-badge" src="https://github.com/shaititelbaum/dogops-infra/actions/workflows/security-ci.yml/badge.svg" alt="DogOps Infra CI" />
+                  <img class="ci-badge" src="https://github.com/shaititelbaum/dogops-gitops/actions/workflows/security-ci.yml/badge.svg" alt="DogOps GitOps CI" />
+                </div>
+                <h3 class="project-title">DogOps — Cloud-Native AWS EKS, Terragrunt &amp; ArgoCD GitOps Platform</h3>
+                <p class="project-lead">
+                  96-graded final DevOps engineering project (ORT Singalovsky *Combatants to Tech*). Architected across 3 clean GitOps repositories (<code>infra</code>, <code>gitops</code>, <code>app</code>) supporting both isolated multi-cluster and 60% cost-saving multi-tenant EKS deployments with Karpenter Spot, KEDA, ESO (IRSA), Tailscale, and Grafana Tempo.
+                </p>
+                <div class="metrics-row">
+                  <span class="metric-chip"><strong>3 Repos</strong> App · Infra · GitOps</span>
+                  <span class="metric-chip"><strong>6/6 Apps</strong> ArgoCD Healthy</span>
+                  <span class="metric-chip"><strong>~60% Savings</strong> Multi-Tenant + Spot</span>
+                  <span class="metric-chip"><strong>Zero Secrets</strong> in Git (ESO + IRSA)</span>
+                </div>
+                <div class="project-links">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/shaititelbaum/dogops-infra" target="_blank" rel="noopener">Infra Repo (Terraform) →</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/shaititelbaum/dogops-gitops" target="_blank" rel="noopener">GitOps Repo (ArgoCD)</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/shaititelbaum/devops-dogops-app" target="_blank" rel="noopener">App Repo</a>
+                  <span class="gh-live-stat" data-gh-repo="shaititelbaum/dogops-infra">Terraform · EKS · ArgoCD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-tabs-bar" role="tablist">
+              <button class="tab-btn active" type="button" data-tab="overview">Architecture &amp; Impact</button>
+              <button class="tab-btn" type="button" data-tab="cases">Problem → Fix</button>
+              <button class="tab-btn" type="button" data-tab="gallery">Evidence Gallery (5)</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="overview">
+              <div class="highlights-grid">
+                <div class="highlight-box">
+                  <h4>Multi-Cluster &amp; Multi-Tenant IaC</h4>
+                  <p>Modular Terraform/Terragrunt provisioning custom Multi-AZ VPC, Amazon EKS, RDS PostgreSQL, ECR, and S3—plus a <code>for_each</code> multi-tenant topology isolating <code>test</code>, <code>staging</code>, and <code>prod</code> via namespace-scoped IRSA.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Strict GitOps &amp; Elastic FinOps</h4>
+                  <p>ArgoCD ApplicationSet + Umbrella Helm charts enforce zero manual <code>kubectl</code> drift, while <strong>KEDA</strong> scales idle pods to zero and <strong>Karpenter</strong> provisions right-sized EC2 Spot nodes on demand.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Zero-Trust Security &amp; OTel Tracing</h4>
+                  <p>External Secrets Operator injects AWS Secrets Manager credentials via OIDC IRSA; Tailscale K8s Operator hides ArgoCD/Grafana/Prometheus off the internet; <code>var.use_cloudflare</code> toggles Cloudflare WAF DDoS protection; Grafana Tempo provides distributed tracing.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="cases">
+              <div class="case-list">
+                <div class="case-item">
+                  <h4>High Multi-Cluster AWS Costs → Multi-Tenant IRSA + Spot</h4>
+                  <p>Built a Terraform <code>for_each</code> multi-tenant mode sharing 1 VPC/EKS control plane with isolated RDS/S3/IRSA per namespace plus Karpenter Spot + KEDA scale-to-zero (~60% cost drop).</p>
+                </div>
+                <div class="case-item">
+                  <h4>Secrets Leaking into GitOps YAML → ESO + OIDC IRSA</h4>
+                  <p>Centralized all API keys, OAuth, and DB credentials in AWS Secrets Manager and synced them dynamically into K8s Secrets via External Secrets Operator.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Exposed Admin UIs → Tailscale K8s Operator</h4>
+                  <p>Removed ArgoCD, Grafana, and Prometheus from public load balancers, restricting admin access exclusively to authenticated Tailnet peers.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Terraform State Lock Collisions → CI Concurrency Control</h4>
+                  <p>Added GitHub Actions workflow concurrency groups + sequential matrix execution to eliminate DynamoDB lock race conditions.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="gallery">
+              <div class="gallery-grid">
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/dogops-argocd-apps.jpg" data-lightbox-caption="ArgoCD Applications Dashboard — 6/6 Healthy &amp; Synced Across Prod, Staging &amp; Test">
+                  <img src="assets/images/dogops-argocd-apps.jpg" alt="ArgoCD 6/6 Healthy Applications" loading="lazy" />
+                  <span class="gallery-caption">ArgoCD Dashboard (6/6 Healthy &amp; Synced)</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/dogops-argocd-prod.jpg" data-lightbox-caption="ArgoCD Production Resource Tree — Umbrella Chart, 6 ExternalSecrets &amp; Karpenter NodePool">
+                  <img src="assets/images/dogops-argocd-prod.jpg" alt="ArgoCD Production Resource Tree" loading="lazy" />
+                  <span class="gallery-caption">ArgoCD Prod Tree (ESO + Karpenter)</span>
+                </button>
+                <button class="gallery-thumb light-diagram" type="button" data-lightbox-src="assets/images/dogops-vpc.png" data-lightbox-caption="DogOps AWS Multi-AZ VPC Architecture — Private EKS &amp; RDS Subnets Behind Public ELB/NAT">
+                  <img src="assets/images/dogops-vpc.png" alt="DogOps AWS VPC Structure" loading="lazy" />
+                  <span class="gallery-caption">AWS Multi-AZ VPC Network Topology</span>
+                </button>
+                <button class="gallery-thumb light-diagram" type="button" data-lightbox-src="assets/images/dogops-gitops-flow.png" data-lightbox-caption="ArgoCD GitOps Hierarchy — ApplicationSet → App of Apps → Umbrella Helm Chart">
+                  <img src="assets/images/dogops-gitops-flow.png" alt="DogOps GitOps Flow Diagram" loading="lazy" />
+                  <span class="gallery-caption">GitOps Flow (AppSet → Umbrella Chart)</span>
+                </button>
+                <button class="gallery-thumb light-diagram" type="button" data-lightbox-src="assets/images/dogops-eso.png" data-lightbox-caption="Zero-Secrets-in-Git Flow — External Secrets Operator + OIDC IRSA → AWS Secrets Manager">
+                  <img src="assets/images/dogops-eso.png" alt="External Secrets Operator Flow" loading="lazy" />
+                  <span class="gallery-caption">External Secrets Operator (IRSA) Flow</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive SRE Terminal -->
+    <section id="terminal" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">02 // INTERACTIVE SRE CONSOLE</div>
+          <h2 class="section-title">Inspect My Profile the Linux Way</h2>
+          <p class="section-desc">Click any command chip below—or type a command directly (try <code>help</code>, <code>whoami</code>, <code>certs --verify</code>, <code>uptime</code>, <code>stack</code>).</p>
+        </div>
+
+        <div class="terminal-shell">
+          <div class="terminal-bar">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>shai@smpi: ~ (zsh · il-central-1)</span>
+            <span>READ-ONLY TELEMETRY</span>
+          </div>
+          <div class="terminal-chips">
+            <button class="cmd-chip" type="button" data-cmd="whoami">whoami</button>
+            <button class="cmd-chip" type="button" data-cmd="certs --verify">certs --verify</button>
+            <button class="cmd-chip" type="button" data-cmd="projects --status">projects --status</button>
+            <button class="cmd-chip" type="button" data-cmd="uptime">uptime</button>
+            <button class="cmd-chip" type="button" data-cmd="stack">stack</button>
+            <button class="cmd-chip" type="button" data-cmd="contact">contact</button>
+            <button class="cmd-chip" type="button" data-cmd="clear">clear</button>
+          </div>
+          <div id="term-output" class="terminal-output" aria-live="polite"></div>
+          <div class="terminal-input-row">
+            <span class="term-prompt">shai@smpi</span>:<span class="term-cyan">~</span>$
+            <input id="term-input" class="terminal-input" type="text" placeholder="Type 'help' and press Enter..." autocomplete="off" spellcheck="false" aria-label="Interactive terminal command input" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Wall -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">03 // VERIFIED CREDENTIALS</div>
+          <h2 class="section-title">Industry Certifications (Credly Verified)</h2>
+        </div>
+
+        <div class="certs-grid">
+          <a class="cert-card" href="https://www.credly.com/badges/ed671d47-11b1-48ce-aef3-c644a7d1aec2" target="_blank" rel="noopener">
+            <div>
+              <div class="cert-issuer" style="color: #fbbf24;">Amazon Web Services</div>
+              <h3>AWS Certified Solutions Architect – Associate (SAA-C03)</h3>
+            </div>
+            <span class="cert-link">Verify on Credly ↗</span>
+          </a>
+
+          <a class="cert-card" href="https://www.credly.com/badges/cf0822c4-8aa1-41de-9675-3572c925c05d" target="_blank" rel="noopener">
+            <div>
+              <div class="cert-issuer" style="color: #60a5fa;">Linux Foundation · CNCF</div>
+              <h3>Certified Kubernetes Administrator (CKA)</h3>
+            </div>
+            <span class="cert-link">Verify on Credly ↗</span>
+          </a>
+
+          <a class="cert-card" href="https://www.credly.com/badges/6f2531a1-09c0-4638-9276-b2e148378ff2" target="_blank" rel="noopener">
+            <div>
+              <div class="cert-issuer" style="color: #f87171;">Red Hat</div>
+              <h3>Red Hat Certified System Administrator (RHCSA)</h3>
+            </div>
+            <span class="cert-link">Verify on Credly ↗</span>
+          </a>
+
+          <div class="cert-card">
+            <div>
+              <div class="cert-issuer" style="color: #a78bfa;">Linux Foundation · CNCF</div>
+              <h3>Certified Kubernetes Security Specialist (CKS)</h3>
+            </div>
+            <span class="cert-link" style="color: var(--text-muted);">In Progress ●</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack & Experience -->
+    <section id="background" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">04 // ARSENAL &amp; TRACK RECORD</div>
+          <h2 class="section-title">Core Toolchain &amp; Operational Background</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <div class="skill-group">
+              <h4>Cloud &amp; Infrastructure as Code</h4>
+              <div class="tags">
+                <span class="tag">AWS (EKS, VPC, RDS, S3, IAM)</span>
+                <span class="tag">Kinesis &amp; DynamoDB</span>
+                <span class="tag">SSM &amp; CloudWatch</span>
+                <span class="tag">Terraform</span>
+                <span class="tag">Terragrunt</span>
+                <span class="tag">Ansible</span>
+                <span class="tag">LocalStack</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Containers, Kubernetes &amp; GitOps</h4>
+              <div class="tags">
+                <span class="tag">Kubernetes (CKA)</span>
+                <span class="tag">ArgoCD</span>
+                <span class="tag">Helm Umbrella</span>
+                <span class="tag">Karpenter (Spot)</span>
+                <span class="tag">KEDA</span>
+                <span class="tag">External Secrets (IRSA)</span>
+                <span class="tag">Docker Compose</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Linux, Networking &amp; Observability</h4>
+              <div class="tags">
+                <span class="tag">RHEL / Linux (RHCSA)</span>
+                <span class="tag">systemd &amp; iptables</span>
+                <span class="tag">NFSv4 &amp; RAID</span>
+                <span class="tag">Tailscale &amp; WireGuard</span>
+                <span class="tag">Prometheus &amp; Grafana</span>
+                <span class="tag">Tempo (OTel)</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Automation &amp; DevSecOps CI/CD</h4>
+              <div class="tags">
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">Python (boto3, asyncio)</span>
+                <span class="tag">Bash Scripting</span>
+                <span class="tag">Gitleaks &amp; Checkov</span>
+                <span class="tag">ESPHome / MQTT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-head">
+                  <h4>DevOps Bootcamp — DogOps Platform (Grade 96)</h4>
+                  <span class="tl-date">May 2026 – Jul 2026</span>
+                </div>
+                <div class="tl-org">Project Circle · ORT Singalovsky ("Combatants to Tech", 90 Avg)</div>
+                <p>Built 3-repo AWS EKS + Terragrunt + ArgoCD GitOps architecture with Karpenter Spot, KEDA, ESO (IRSA), Tailscale VPN, Prometheus, Grafana &amp; Tempo.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-head">
+                  <h4>DevOps Trainee (RHEL &amp; Kubernetes)</h4>
+                  <span class="tl-date">Feb 2026 – Apr 2026</span>
+                </div>
+                <div class="tl-org">Octopus Computer Solutions · Tel Aviv District</div>
+                <p>Configured core Red Hat Enterprise Linux systems, network services, enterprise storage, and Kubernetes cluster administration &amp; troubleshooting.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-head">
+                  <h4>Technical Training Specialist &amp; Field Operations</h4>
+                  <span class="tl-date">Sep 2022 – Aug 2025</span>
+                </div>
+                <div class="tl-org">RT - Advanced Aerostat Systems · Israel, UAE, Cyprus, Ghana</div>
+                <p>Led field deployments and technical training of reconnaissance systems for homeland and international security forces; provided continuous operational support across active combat sectors.</p>
+              </div>
+              <div class="tl-item">
+                <div class="tl-head">
+                  <h4>Combat Squad Leader — IDF Artillery Corps</h4>
+                  <span class="tl-date">Dec 2019 – Aug 2022</span>
+                </div>
+                <div class="tl-org">Israel Defense Forces · "Outstanding Commander"</div>
+                <p>Commanded a frontline squad and operated complex technical systems in high-pressure, real-time operational environments.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-box">
+        <div>
+          <h3>Let's Talk Infrastructure, Linux, K8s or AWS.</h3>
+          <p class="footer-sub">Open to Junior DevOps / SRE / Cloud Infrastructure roles in Israel. Based in Yavne (Center District).</p>
+        </div>
+        <div class="hero-cta" style="margin-bottom: 0;">
+          <button class="btn btn-primary" type="button" data-copy-email>shaittitelbaum@gmail.com</button>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/shaititelbaum" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/shaititelbaum" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.credly.com/users/shai-tsvi-titelbaum" target="_blank" rel="noopener">Credly</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Shai Tsvi Titelbaum · shai.services</span>
+        <span>Hosted at $0.00/mo · Automated GitHub Actions CI/CD → GitHub Pages (HTTPS)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-inner">
+      <img id="lb-img" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <div class="lightbox-controls">
+          <span id="lb-counter" class="pill"></span>
+          <button id="lb-prev" class="btn btn-secondary btn-sm" type="button">← Prev</button>
+          <button id="lb-next" class="btn btn-secondary btn-sm" type="button">Next →</button>
+          <button id="lb-close" class="btn btn-primary btn-sm" type="button">Close (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
