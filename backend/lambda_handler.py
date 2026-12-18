@@ -21,6 +21,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 TABLE_NAME = os.environ.get("DYNAMODB_TABLE_NAME", "shai-services-telemetry")
 ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "https://shai.services")
 SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
+SLACK_TRAFFIC_WEBHOOK_URL = os.environ.get("SLACK_TRAFFIC_WEBHOOK_URL", "").strip() or SLACK_WEBHOOK_URL
 NOTIFY_ON_VISIT = os.environ.get("NOTIFY_ON_VISIT", "true").strip().lower() == "true"
 TELEMETRY_API_KEY = os.environ.get("TELEMETRY_API_KEY", "").strip()
 AWS_ENDPOINT_URL = os.environ.get("AWS_ENDPOINT_URL", "").strip()
@@ -102,7 +103,7 @@ def notify_slack(name: str, email: str, message: str) -> None:
 
 
 def notify_slack_visit(count: int, event: dict) -> None:
-    if not SLACK_WEBHOOK_URL or not NOTIFY_ON_VISIT:
+    if not SLACK_TRAFFIC_WEBHOOK_URL or not NOTIFY_ON_VISIT:
         return
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
     ua = str(headers.get("user-agent", ""))
@@ -129,7 +130,7 @@ def notify_slack_visit(count: int, event: dict) -> None:
         ]
     }).encode("utf-8")
     req = urllib.request.Request(
-        SLACK_WEBHOOK_URL,
+        SLACK_TRAFFIC_WEBHOOK_URL,
         data=payload,
         headers={"Content-Type": "application/json"},
         method="POST",

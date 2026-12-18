@@ -65,7 +65,14 @@ variable "monthly_budget_usd" {
 }
 
 variable "slack_webhook_url" {
-  description = "Optional Slack Incoming Webhook for real-time contact form notifications"
+  description = "Optional Slack Incoming Webhook for real-time contact form notifications (#alerts)"
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
+variable "slack_traffic_webhook_url" {
+  description = "Optional dedicated Slack Incoming Webhook for real-time visitor traffic notifications (#traffic)"
   type        = string
   default     = ""
   sensitive   = true

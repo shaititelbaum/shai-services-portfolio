@@ -51,15 +51,16 @@ provider "cloudflare" {
 }
 
 module "serverless_api" {
-  source              = "./modules/serverless_api"
-  project_name        = var.project_name
-  aws_region          = var.aws_region
-  use_localstack      = var.use_localstack
-  localstack_endpoint = var.localstack_endpoint
-  allowed_origin      = "https://${var.domain_name}"
-  lambda_source_file  = "${path.module}/../backend/lambda_handler.py"
-  slack_webhook_url   = var.slack_webhook_url
-  telemetry_api_key   = var.telemetry_api_key
+  source                    = "./modules/serverless_api"
+  project_name              = var.project_name
+  aws_region                = var.aws_region
+  use_localstack            = var.use_localstack
+  localstack_endpoint       = var.localstack_endpoint
+  allowed_origin            = "https://${var.domain_name}"
+  lambda_source_file        = "${path.module}/../backend/lambda_handler.py"
+  slack_webhook_url         = var.slack_webhook_url
+  slack_traffic_webhook_url = var.slack_traffic_webhook_url
+  telemetry_api_key         = var.telemetry_api_key
 }
 
 module "github_oidc" {
