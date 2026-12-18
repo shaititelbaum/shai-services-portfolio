@@ -16,6 +16,24 @@
     });
   });
 
+  // 1b. Repo Dropdown Menus (DogOps 4-repo selector)
+  document.querySelectorAll(".repo-dropdown").forEach((dd) => {
+    const toggle = dd.querySelector(".repo-dropdown-toggle");
+    toggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains("open");
+      document.querySelectorAll(".repo-dropdown.open").forEach((other) => other.classList.remove("open"));
+      dd.classList.toggle("open", willOpen);
+      toggle.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".repo-dropdown.open").forEach((dd) => {
+      dd.classList.remove("open");
+      dd.querySelector(".repo-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+    });
+  });
+
   // 2. Lightbox Gallery (grouped per project, keyboard navigable)
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
@@ -265,8 +283,26 @@
 
   // 6. Live AWS Serverless Visitor Telemetry & Contact Form (API Gateway -> Lambda -> DynamoDB)
   const apiBase = ((window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.apiBaseUrl) || "").replace(/\/$/, "");
+  const dogopsApiBase = ((window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.dogopsApiBaseUrl) || "").replace(/\/$/, "");
   const visitsVal = document.getElementById("live-visits-val");
   const visitsLabel = document.getElementById("live-visits-label");
+
+  let shaiVisits = null;
+  let dogopsVisits = null;
+  function renderCombinedVisits() {
+    if (!visitsVal || shaiVisits === null) return;
+    if (dogopsVisits !== null) {
+      visitsVal.textContent = `${shaiVisits.toLocaleString()} · ${dogopsVisits.toLocaleString()} Visits`;
+      if (visitsLabel) {
+        visitsLabel.textContent = `Live AWS DynamoDB: shai.services (${shaiVisits}) · dogops.co (${dogopsVisits})`;
+      }
+    } else {
+      visitsVal.textContent = `${shaiVisits.toLocaleString()} Visits`;
+      if (visitsLabel) {
+        visitsLabel.textContent = `Live AWS Lambda + DynamoDB (il-central-1) · $0/mo`;
+      }
+    }
+  }
 
   if (apiBase && visitsVal) {
     const alreadyCounted = sessionStorage.getItem("shai_visit_counted");
@@ -276,13 +312,23 @@
       .then((data) => {
         if (data && typeof data.visits === "number") {
           sessionStorage.setItem("shai_visit_counted", "1");
-          visitsVal.textContent = `${data.visits.toLocaleString()} Visits`;
-          if (visitsLabel) {
-            visitsLabel.textContent = `Live AWS Lambda + DynamoDB (${data.region || "il-central-1"}) · $0/mo`;
-          }
+          shaiVisits = data.visits;
+          renderCombinedVisits();
         }
       })
       .catch(() => {});
+
+    if (dogopsApiBase) {
+      fetch(`${dogopsApiBase}/visits`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d.visits === "number") {
+            dogopsVisits = d.visits;
+            renderCombinedVisits();
+          }
+        })
+        .catch(() => {});
+    }
 
     // Live Pi-Edge + TerraMaster NAS Uptime Heartbeat (pushed every 15m from smpi -> AWS Lambda)
     fetch(`${apiBase}/telemetry`)

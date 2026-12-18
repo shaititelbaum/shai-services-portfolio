@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
 </head>
 <body>
 
@@ -28,6 +28,7 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#projects">Projects</a></li>
+          <li><a href="https://dogops.co" target="_blank" rel="noopener" class="nav-live-demo">Live Demo ↗</a></li>
           <li><a href="#terminal">SRE CLI</a></li>
           <li><a href="#certifications">Certifications</a></li>
           <li><a href="#background">Stack &amp; Experience</a></li>
@@ -65,6 +66,7 @@
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="#projects">Explore 4 Flagship Systems</a>
+              <a class="btn btn-demo" href="https://dogops.co" target="_blank" rel="noopener">🐾 Try Live Demo (dogops.co) ↗</a>
               <a class="btn btn-secondary" href="assets/docs/Shai_Tsvi_Titelbaum_CV.pdf" target="_blank" rel="noopener">Download Public CV (PDF)</a>
               <button class="btn btn-secondary" type="button" data-copy-email>Copy Email</button>
             </div>
@@ -96,10 +98,10 @@
               <a href="#project-dogops" class="layer-card" style="--layer-color: #3b82f6;">
                 <div class="layer-top">
                   <span class="layer-tag">Layer 3 · Cloud-Native K8s</span>
-                  <span class="layer-badge">Grade 96 · 6/6 Synced</span>
+                  <span class="layer-badge">Grade 96 · Live at dogops.co</span>
                 </div>
                 <div class="layer-title">DogOps — AWS EKS &amp; ArgoCD GitOps</div>
-                <div class="layer-desc">Terragrunt · EKS · Karpenter Spot · KEDA · ESO (IRSA) · Tempo</div>
+                <div class="layer-desc">Terragrunt · EKS · Karpenter Spot · KEDA · ESO (IRSA) · Live Demo</div>
               </a>
 
               <div class="layer-connector">▲ &nbsp; CI/CD · Terraform · GitOps · Zero-Trust &nbsp; ▼</div>
@@ -513,9 +515,25 @@
                 </div>
                 <div class="project-links">
                   <a class="btn btn-primary btn-sm" href="https://dogops.co" target="_blank" rel="noopener">Try Live Demo (dogops.co) ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/shaititelbaum/dogops-infra" target="_blank" rel="noopener">Infra Repo (Terraform)</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/shaititelbaum/dogops-gitops" target="_blank" rel="noopener">GitOps Repo (ArgoCD)</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/shaititelbaum/devops-dogops-app" target="_blank" rel="noopener">App Repo</a>
+                  <div class="repo-dropdown">
+                    <button class="btn btn-secondary btn-sm repo-dropdown-toggle" type="button" aria-expanded="false">
+                      View GitHub Repos ▾
+                    </button>
+                    <div class="repo-dropdown-menu" role="menu">
+                      <a href="https://github.com/shaititelbaum/dogops-infra" target="_blank" rel="noopener" role="menuitem">
+                        <strong>dogops-infra</strong><span>Terraform · Terragrunt · EKS · Addons</span>
+                      </a>
+                      <a href="https://github.com/shaititelbaum/dogops-gitops" target="_blank" rel="noopener" role="menuitem">
+                        <strong>dogops-gitops</strong><span>ArgoCD ApplicationSet · Helm Umbrella</span>
+                      </a>
+                      <a href="https://github.com/shaititelbaum/devops-dogops-app" target="_blank" rel="noopener" role="menuitem">
+                        <strong>devops-dogops-app</strong><span>Flask · PostgreSQL · Gemini · OTel</span>
+                      </a>
+                      <a href="https://github.com/shaititelbaum/dogops-live-demo" target="_blank" rel="noopener" role="menuitem">
+                        <strong>dogops-live-demo</strong><span>$0/mo Live Sandbox · AWS DynamoDB TTL</span>
+                      </a>
+                    </div>
+                  </div>
                   <span class="gh-live-stat" data-gh-repo="shaititelbaum/dogops-infra">Terraform · EKS · ArgoCD</span>
                 </div>
               </div>
@@ -839,7 +857,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=3"></script>
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/config.js?v=4"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

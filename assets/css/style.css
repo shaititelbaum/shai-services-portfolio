@@ -516,6 +516,64 @@ img {
   transition: border-color 0.25s ease;
 }
 
+.nav-live-demo {
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+.btn-demo {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+}
+.btn-demo:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.7);
+  transform: translateY(-1px);
+}
+.repo-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.repo-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 280px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+  z-index: 40;
+}
+.repo-dropdown.open .repo-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.repo-dropdown-menu a {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.repo-dropdown-menu a:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+.repo-dropdown-menu a strong {
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-family: "JetBrains Mono", monospace;
+}
+.repo-dropdown-menu a span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
 .project-card[data-accent="blue"]:hover { border-color: rgba(59, 130, 246, 0.45); }
 .project-card[data-accent="teal"]:hover { border-color: rgba(16, 185, 129, 0.45); }
 .project-card[data-accent="amber"]:hover { border-color: rgba(245, 158, 11, 0.45); }
