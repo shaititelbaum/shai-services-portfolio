@@ -35,6 +35,11 @@ Production **DevOps Mission Control** portfolio live at **[`https://shai.service
   <img src="assets/images/p4-oidc-cicd-proof.png" alt="3/3 Green Keyless AWS OIDC GitHub Actions CI/CD Run" width="920" />
 </p>
 
+### 3. Real-Time Dual-Channel Slack Alerting (`#alerts` Inquiries & `#traffic` Multi-Site Visitors)
+<p align="center">
+  <img src="assets/images/p4-slack-alerts.png" alt="Real-Time Slack #alerts and #traffic Webhooks via AWS Lambda" width="920" />
+</p>
+
 ---
 
 ## 🔧 Engineering & FinOps Highlights
