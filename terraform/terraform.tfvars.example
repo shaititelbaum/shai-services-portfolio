@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (gitignored!) when deploying to real AWS + Cloudflare
+use_localstack     = false
+aws_region         = "il-central-1"
+enable_cloudflare  = true
+cloudflare_proxied = false # Flip to true after GitHub Pages issues TLS cert
+budget_alert_email = "shaittitelbaum@gmail.com"
+# Export CLOUDFLARE_API_TOKEN="..." in your shell (never commit tokens!)

@@ -3,3 +3,10 @@
 node_modules/
 .env
 .env.*
+__pycache__/
+*.pyc
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+terraform/modules/serverless_api/.build/
