@@ -503,6 +503,8 @@ img {
 .project-card[data-accent="blue"]:hover { border-color: rgba(59, 130, 246, 0.45); }
 .project-card[data-accent="teal"]:hover { border-color: rgba(16, 185, 129, 0.45); }
 .project-card[data-accent="amber"]:hover { border-color: rgba(245, 158, 11, 0.45); }
+.project-card[data-accent="purple"]:hover { border-color: rgba(167, 139, 250, 0.45); }
+.pill-purple { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.35); color: #c4b5fd; }
 
 .project-top {
   display: grid;

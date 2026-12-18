@@ -3,48 +3,58 @@
 ![AWS](https://img.shields.io/badge/AWS-Lambda_%7C_API_Gateway_%7C_DynamoDB-orange)
 ![Terraform](https://img.shields.io/badge/Terraform-Modular_DRY_IaC-purple)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-DNS_%7C_WAF_%7C_TLS_1.3-F38020)
-![FinOps](https://img.shields.io/badge/FinOps-$0.00%2Fmo_Always_Free-brightgreen)
+![OIDC](https://img.shields.io/badge/GitHub_Actions-Keyless_AWS_OIDC-brightgreen)
+![FinOps](https://img.shields.io/badge/FinOps-$0.00%2Fmo_Always_Free-10b981)
 [![CI/CD — Security, Tests, Terraform & Deploy](https://github.com/shaititelbaum/shai-services-portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/shaititelbaum/shai-services-portfolio/actions/workflows/deploy.yml)
 
-Production **DevOps Mission Control** portfolio at **[`https://shai.services`](https://shai.services)** — engineered as a real `$0.00/month` serverless cloud architecture using **Modular Terraform**, **AWS Lambda + API Gateway + DynamoDB**, **Cloudflare Edge WAF**, **Keyless GitHub Actions OIDC**, and **LocalStack 4.0** parity.
+<p align="center">
+  <img src="assets/images/cover-shai-services.jpg" alt="shai.services Serverless AWS, Cloudflare Edge WAF & Keyless OIDC Cover" width="900" />
+</p>
+
+Production **DevOps Mission Control** portfolio live at **[`https://shai.services`](https://shai.services)** — engineered as a real **`$0.00/month`** serverless cloud + edge security architecture using **4 DRY Terraform modules**, **AWS Lambda + API Gateway + DynamoDB (`il-central-1`)**, **Cloudflare Edge WAF**, **Keyless GitHub Actions OIDC**, **real-time Slack alerting**, and **LocalStack 4.0** parity.
 
 ---
 
-## 🏗 Serverless Cloud & Edge Security Architecture
+## 🏗 Serverless Cloud, Edge WAF & Keyless OIDC Architecture
 
-```mermaid
-flowchart LR
-    Visitor((Visitor)) -->|HTTPS / TLS 1.3| CF["Cloudflare Edge (Terraform)\nDNS + Custom WAF Scanner Block + DDoS"]
-    CF -->|Static Assets| GHP["GitHub Pages Global CDN\n(shai.services · $0/mo)"]
-    GHP -->|"GET/POST /visits\nPOST /contact"| APIGW["Amazon API Gateway (REST)\n5 req/s Throttle · 10 Burst"]
-    APIGW -->|AWS_PROXY| Lambda["AWS Lambda (Python 3.12)\nLeast-Privilege IAM · 128MB"]
-    Lambda -->|Atomic Counter & Inquiries| DDB[("Amazon DynamoDB\nPAY_PER_REQUEST · Always Free")]
-    Lambda -->|7d Retention| CW["CloudWatch Logs & Error Alarm"]
-    Lambda -.->|Optional Inquiry Alert| Slack["Slack Webhook"]
-    Budget["AWS Budgets ($1.00/mo Guard)"] -.->|FinOps Alert| Email["Billing Alert"]
-
-    GHA["GitHub Actions CI/CD"] -->|OIDC Short-Lived Token| IAM["IAM OIDC Role\n(Zero Static Keys)"]
-    GHA -->|Gitleaks + PyTest + Checkov + TF| GHP
-```
+<p align="center">
+  <img src="assets/images/p4-architecture.png" alt="shai.services Serverless AWS, Cloudflare Edge WAF & Keyless OIDC Architecture Diagram" width="960" />
+</p>
 
 ---
 
-## 🔧 DevOps & FinOps Highlights
+## ✅ Verified Live Production Telemetry & Keyless OIDC CI/CD
 
-1. **DRY Modular Terraform (`terraform/modules/`):**
-   * `serverless_api/` — Python 3.12 AWS Lambda (zipped via `archive_file`), API Gateway with hard `5 req/s` throttling, single-table DynamoDB (`PAY_PER_REQUEST`), least-privilege IAM, and CloudWatch 7-day logs + error alarm.
-   * `cloudflare_edge/` — Declarative Cloudflare DNS (`A` + `www CNAME`), TLS 1.3/HTTPS hardening, and Free-tier Custom WAF rule blocking `/.env`, `/.git`, `/wp-admin`, and `/phpmyadmin` scanners at the edge.
-   * `github_oidc/` — Keyless GitHub Actions OIDC Identity Provider + IAM Role strictly scoped to `repo:shaititelbaum/shai-services-portfolio:ref:refs/heads/main`.
-   * `finops_guard/` — AWS Budgets `$1.00/mo` forecasted + actual billing alarm for denial-of-wallet protection.
-2. **1-Variable LocalStack Parity (`use_localstack = true`):**
-   * Test the entire API Gateway → Lambda → DynamoDB stack locally at `$0.00` via `docker-compose.localstack.yml`, then flip `use_localstack = false` to deploy identically to real AWS (`il-central-1`).
+### 1. Live Cloudflare Edge (`-TLV`), Custom WAF `403` Block & Real AWS `il-central-1` Proof
+<p align="center">
+  <img src="assets/images/p4-waf-aws-proof.png" alt="Live Cloudflare WAF 403 Block and AWS Lambda/DynamoDB/Budgets Verification" width="920" />
+</p>
+
+### 2. 3/3 Green Keyless AWS OIDC CI/CD Pipeline (Zero Static AWS Keys in GitHub)
+<p align="center">
+  <img src="assets/images/p4-oidc-cicd-proof.png" alt="3/3 Green Keyless AWS OIDC GitHub Actions CI/CD Run" width="920" />
+</p>
+
+---
+
+## 🔧 Engineering & FinOps Highlights
+
+1. **4 Modular DRY Terraform Modules (`terraform/modules/` — 25 live resources):**
+   * `serverless_api/` — Python 3.12 AWS Lambda (128 MB, packaged via `archive_file`), API Gateway REST API with hard `5 req/s` throttling (`10` burst), single-table DynamoDB (`PAY_PER_REQUEST`), least-privilege IAM, and CloudWatch 7-day log retention + Lambda error alarm.
+   * `cloudflare_edge/` — Declarative Cloudflare DNS (4× GitHub Pages `A` + `www` CNAME), Always HTTPS / TLS 1.3 hardening, and a Free-tier Custom WAF rule blocking `/.env`, `/.git`, `/wp-admin`, `/wp-login`, `/xmlrpc.php`, and `/phpmyadmin` scanners at the edge with `HTTP/2 403`.
+   * `github_oidc/` — Keyless GitHub Actions OIDC Identity Provider + IAM Role strictly scoped via `StringLike` to `shaititelbaum/shai-services-portfolio` on `refs/heads/main` (supporting both classic and GitHub's immutable `@<owner_id>/@<repo_id>` OIDC `sub` claims).
+   * `finops_guard/` — AWS Budgets `$1.00/mo` forecasted (80%) + actual (100%) billing guard for denial-of-wallet protection.
+2. **1-Variable LocalStack Parity (`use_localstack = true` ↔ `false`):**
+   * Validate the full API Gateway → Lambda → DynamoDB stack locally at `$0.00` via `docker-compose.localstack.yml`, then flip `use_localstack = false` to deploy identically to real AWS (`il-central-1`).
 3. **DevSecOps CI/CD (`.github/workflows/deploy.yml`):**
-   * Runs Gitleaks secret scanning, Python `unittest` suite, `terraform fmt`/`validate`, Checkov IaC security scan, local asset/CNAME verification, and automated GitHub Pages deployment.
+   * Every PR & push runs **Gitleaks** full-history secret scanning, **6 Python `unittest`** cases, **`terraform fmt`/`validate`**, **Checkov** IaC security scan, and local asset + CNAME verification.
+   * Pushes to `main` automatically deploy static assets to **GitHub Pages** and authenticate to AWS via **short-lived OIDC JWT** (0 static keys) to sync Lambda code and verify DynamoDB health.
 
 ---
 
-## 🚀 Quick Start ($0 LocalStack Verification)
+## 🚀 Quick Start
 
+### Option 1: `$0.00` LocalStack 4.0 Parity Test
 ```bash
 # 1. Start LocalStack 4.0 (Lambda, API Gateway, DynamoDB, IAM, CloudWatch)
 docker compose -f docker-compose.localstack.yml up -d
@@ -54,19 +64,21 @@ cd terraform
 terraform init
 terraform apply -auto-approve
 
-# 3. Smoke-test the live local endpoints
+# 3. Smoke-test live local endpoints
 API=$(terraform output -raw api_base_url)
 curl "$API/health"
 curl -X POST "$API/visits"
 ```
 
-### Deploy to Real AWS + Cloudflare (`$0.00/mo` Always Free)
-
+### Option 2: Real AWS (`il-central-1`) + Cloudflare Edge (`$0.00/mo`)
 ```bash
 export CLOUDFLARE_API_TOKEN="<your-scoped-cloudflare-token>"
+export TF_VAR_slack_webhook_url="<optional-slack-webhook-url>"
+
 cd terraform
-terraform apply \
-  -var="use_localstack=false" \
-  -var="enable_cloudflare=true" \
-  -var="cloudflare_proxied=false"
+# Stage 1: Provision AWS + DNS (proxied=false briefly while GitHub Pages issues TLS cert)
+terraform apply -var="use_localstack=false" -var="enable_cloudflare=true" -var="cloudflare_proxied=false"
+
+# Stage 2: Flip Cloudflare proxy + Custom Edge WAF ON
+terraform apply -var="use_localstack=false" -var="enable_cloudflare=true" -var="cloudflare_proxied=true"
 ```
