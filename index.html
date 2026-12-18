@@ -64,7 +64,7 @@
               Hands-on DevOps &amp; SRE engineer certified in <strong>AWS SAA-C03</strong>, <strong>CKA</strong>, and <strong>RHCSA</strong>. I design reproducible Linux, Kubernetes, and AWS cloud infrastructure—backed by live Prometheus/Grafana telemetry, GitOps automation, FinOps guardrails, and zero-trust security.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="#projects">Explore 3 Flagship Systems</a>
+              <a class="btn btn-primary" href="#projects">Explore 4 Flagship Systems</a>
               <a class="btn btn-secondary" href="assets/docs/Shai_Tsvi_Titelbaum_CV.pdf" target="_blank" rel="noopener">Download Public CV (PDF)</a>
               <button class="btn btn-secondary" type="button" data-copy-email>Copy Email</button>
             </div>
@@ -75,13 +75,24 @@
             </div>
           </div>
 
-          <!-- Interactive 3-Layer Infrastructure Stack -->
-          <aside class="topology-panel" aria-label="3-Layer Infrastructure Architecture">
+          <!-- Interactive 4-Layer Infrastructure Stack -->
+          <aside class="topology-panel" aria-label="4-Layer Infrastructure Architecture">
             <div class="topology-header">
-              <span>TOPOLOGY // 3 PRODUCTION SYSTEMS</span>
+              <span>TOPOLOGY // 4 PRODUCTION SYSTEMS</span>
               <span>CLICK TO INSPECT</span>
             </div>
             <div class="topology-stack">
+              <a href="#project-shai-services" class="layer-card" style="--layer-color: #a78bfa;">
+                <div class="layer-top">
+                  <span class="layer-tag">Layer 4 · Serverless Edge &amp; OIDC</span>
+                  <span class="layer-badge">$0/mo · Live WAF 403</span>
+                </div>
+                <div class="layer-title">shai.services — AWS Serverless &amp; Cloudflare WAF</div>
+                <div class="layer-desc">API Gateway · Lambda · DynamoDB · Cloudflare · Keyless OIDC</div>
+              </a>
+
+              <div class="layer-connector">▲ &nbsp; Terraform · Keyless OIDC · Edge WAF &nbsp; ▼</div>
+
               <a href="#project-dogops" class="layer-card" style="--layer-color: #3b82f6;">
                 <div class="layer-top">
                   <span class="layer-tag">Layer 3 · Cloud-Native K8s</span>
@@ -143,13 +154,110 @@
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">01 // VERIFIED ENGINEERING CASE STUDIES</div>
-          <h2 class="section-title">Three Systems Spanning Hardware, Bare-Metal Linux &amp; Cloud-Native AWS</h2>
+          <h2 class="section-title">Four Systems Spanning Hardware, Bare-Metal Linux, EKS &amp; Serverless Edge</h2>
           <p class="section-desc">
-            Every repository below is CI-verified (Gitleaks secret scanning, Terraform/Ansible/YAML linting) with real telemetry screenshots, architectural trade-offs, and sanitized production code. Click any image to inspect full-screen.
+            Every repository below is CI-verified (Gitleaks secret scanning, Terraform/Ansible/YAML linting, Checkov &amp; keyless AWS OIDC) with real telemetry screenshots, architectural trade-offs, and sanitized production code. Click any image to inspect full-screen.
           </p>
         </div>
 
         <div class="projects-stack">
+
+          <!-- PROJECT 4 (LIVE SITE ITSELF): SHAI.SERVICES SERVERLESS & CLOUDFLARE WAF -->
+          <article id="project-shai-services" class="project-card" data-accent="purple">
+            <div class="project-top">
+              <div class="project-cover-wrap" data-lightbox-src="assets/images/cover-shai-services.jpg" data-lightbox-caption="shai.services — $0/mo Production Serverless AWS, Cloudflare WAF &amp; Keyless OIDC Architecture">
+                <img src="assets/images/cover-shai-services.jpg" alt="shai.services Serverless &amp; Cloudflare Edge Cover" loading="eager" />
+                <span class="cover-zoom-pill">Click to inspect gallery</span>
+              </div>
+              <div>
+                <div class="project-badges">
+                  <span class="pill pill-purple">Serverless AWS · Cloudflare WAF · Keyless OIDC</span>
+                  <span class="pill">Dec 2026 · LIVE</span>
+                  <img class="ci-badge" src="https://github.com/shaititelbaum/shai-services-portfolio/actions/workflows/deploy.yml/badge.svg" alt="shai.services CI/CD Status" />
+                </div>
+                <h3 class="project-title">shai.services — Serverless AWS, Cloudflare Edge WAF &amp; Keyless OIDC</h3>
+                <p class="project-lead">
+                  The live site you are browsing right now—engineered as a real <strong>$0.00/mo</strong> cloud &amp; edge security system. Built with 4 DRY Terraform modules spanning AWS (<code>il-central-1</code>) and Cloudflare, LocalStack 4.0 parity, real-time Slack alerting, a $1.00 FinOps Budget guard, and 3/3 green keyless GitHub Actions OIDC deployments.
+                </p>
+                <div class="metrics-row">
+                  <span class="metric-chip"><strong>25 Resources</strong> · 4 TF Modules</span>
+                  <span class="metric-chip"><strong>403 WAF</strong> · Tel Aviv (-TLV)</span>
+                  <span class="metric-chip"><strong>0 Static Keys</strong> · AWS OIDC</span>
+                  <span class="metric-chip"><strong>$0.00 / mo</strong> · $1 Budget Guard</span>
+                </div>
+                <div class="project-links">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/shaititelbaum/shai-services-portfolio" target="_blank" rel="noopener">View GitHub Repo →</a>
+                  <a class="btn btn-secondary btn-sm" href="#contact">Test Live Lambda Contact ↓</a>
+                  <span class="gh-live-stat" data-gh-repo="shaititelbaum/shai-services-portfolio">Terraform · AWS · Cloudflare</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-tabs-bar" role="tablist">
+              <button class="tab-btn active" type="button" data-tab="overview">Architecture &amp; Impact</button>
+              <button class="tab-btn" type="button" data-tab="cases">Problem → Fix</button>
+              <button class="tab-btn" type="button" data-tab="gallery">Evidence Gallery (4)</button>
+            </div>
+
+            <div class="tab-panel active" data-panel="overview">
+              <div class="highlights-grid">
+                <div class="highlight-box">
+                  <h4>Cloudflare Edge DNS, TLS 1.3 &amp; Custom WAF</h4>
+                  <p>Terraform manages all 4 GitHub Pages <code>A</code> records, <code>www</code> CNAME, Always HTTPS, TLS 1.3, and a Free-tier Custom WAF ruleset that drops <code>/.env</code>, <code>/.git</code>, <code>/wp-admin</code>, and <code>/phpmyadmin</code> scanners with <code>HTTP/2 403</code> at Cloudflare's Tel Aviv edge.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Real AWS Serverless Core (il-central-1)</h4>
+                  <p>API Gateway REST API (hard <code>5 req/s</code> throttle, <code>10</code> burst) triggers a 128 MB Python 3.12 Lambda backed by single-table DynamoDB (<code>PAY_PER_REQUEST</code>) for atomic visit counting, <code>/health</code> probes, honeypot-filtered contact inquiries, and live Slack <code>#alerts</code> cards.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>Keyless OIDC CI/CD &amp; LocalStack Parity</h4>
+                  <p>1-variable switch (<code>use_localstack</code>) validates the full backend locally on LocalStack 4.0 before deploying to AWS. GitHub Actions runs Gitleaks, 6 Python unit tests, Terraform validate, Checkov, and assumes a scoped IAM Role via OIDC JWT (zero static keys) to sync Lambda &amp; check DynamoDB.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="cases">
+              <div class="case-list">
+                <div class="case-item">
+                  <h4>GitHub 2026 Immutable OIDC <code>sub</code> Claim Rejected → CloudTrail Debugging</h4>
+                  <p>Real AWS CloudTrail <code>lookup-events</code> revealed GitHub now sends <code>repo:owner@&lt;id&gt;/repo@&lt;id&gt;:ref:refs/heads/main</code>. Updated the IAM trust policy to tightly scoped <code>StringLike</code> patterns, turning the keyless OIDC Lambda deploy job 100% green.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Denial-of-Wallet Risk on Public APIs → Multi-Layer FinOps Defense</h4>
+                  <p>Layered Cloudflare Edge WAF blocking + API Gateway <code>5 req/s</code> throttling + Lambda honeypot spam filtering + CloudWatch 7-day log retention + an AWS Budgets <code>$1.00/mo</code> forecasted &amp; actual email guard.</p>
+                </div>
+                <div class="case-item">
+                  <h4>LocalStack Community Parity Quirks → Clean Cross-Target IaC</h4>
+                  <p>Standardized on API Gateway REST v1 (full parity on LocalStack 4.0 Community &amp; AWS), multi-platform Terraform provider locks (<code>linux_amd64</code> + <code>darwin_arm64</code>), and default DynamoDB encryption.</p>
+                </div>
+                <div class="case-item">
+                  <h4>Initial GitHub Pages TLS Issuance Behind Proxy → Two-Stage Rollout</h4>
+                  <p>Deployed Cloudflare DNS with <code>cloudflare_proxied = false</code> so GitHub Pages could approve the Let's Encrypt cert cleanly, enforced HTTPS, then flipped <code>cloudflare_proxied = true</code> via Terraform to engage the edge WAF.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="gallery">
+              <div class="gallery-grid">
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/p4-architecture.png" data-lightbox-caption="shai.services End-to-End Architecture: Cloudflare Edge WAF, GitHub Pages, AWS il-central-1 Serverless &amp; Keyless OIDC">
+                  <img src="assets/images/p4-architecture.png" alt="shai.services Serverless Architecture Diagram" loading="lazy" />
+                  <span class="gallery-caption">Serverless AWS, WAF &amp; OIDC Architecture</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/p4-waf-aws-proof.png" data-lightbox-caption="Live Production Verification: HTTP/2 200 (-TLV), Cloudflare WAF 403 on /.env, AWS Lambda, DynamoDB &amp; $1 Budget Guard">
+                  <img src="assets/images/p4-waf-aws-proof.png" alt="Live Cloudflare WAF 403 and AWS CLI Proof" loading="lazy" />
+                  <span class="gallery-caption">Live Cloudflare WAF 403 &amp; AWS CLI Proof</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/p4-oidc-cicd-proof.png" data-lightbox-caption="GitHub Actions 3/3 Green Run: Gitleaks, 6 Unit Tests, Terraform/Checkov, Keyless AWS OIDC Lambda Sync &amp; Pages Deploy">
+                  <img src="assets/images/p4-oidc-cicd-proof.png" alt="Keyless OIDC GitHub Actions 3/3 Green" loading="lazy" />
+                  <span class="gallery-caption">3/3 Green Keyless AWS OIDC CI/CD Run</span>
+                </button>
+                <button class="gallery-thumb" type="button" data-lightbox-src="assets/images/p4-live-site.png" data-lightbox-caption="Live Production Portal at https://shai.services with Real-Time DynamoDB Visit Counter">
+                  <img src="assets/images/p4-live-site.png" alt="Live shai.services Production Portal" loading="lazy" />
+                  <span class="gallery-caption">Live Production Portal (shai.services)</span>
+                </button>
+              </div>
+            </div>
+          </article>
 
           <!-- PROJECT 1: SMARTHOME IOT AWS PIPELINE -->
           <article id="project-smarthome" class="project-card" data-accent="amber">
