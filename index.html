@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=6" />
 </head>
 <body>
 
@@ -830,7 +830,7 @@
           <textarea name="message" rows="3" placeholder="Quick message (role, team, or feedback)..." required maxlength="1500" aria-label="Your Message"></textarea>
           <div class="form-actions">
             <button type="submit" id="contact-submit" class="btn btn-primary btn-sm">Send via AWS Lambda →</button>
-            <span id="contact-status" class="form-status" role="status" aria-live="polite"></span>
+            <span id="contact-status" class="form-status" role="status" aria-live="polite"><span class="slack-dot" aria-hidden="true"></span>DynamoDB + real-time Slack alert</span>
           </div>
         </form>
       </div>
@@ -859,7 +859,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=4"></script>
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/config.js?v=6"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
