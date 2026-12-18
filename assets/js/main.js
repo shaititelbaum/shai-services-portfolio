@@ -307,7 +307,15 @@
   if (apiBase && visitsVal) {
     const alreadyCounted = sessionStorage.getItem("shai_visit_counted");
     const method = alreadyCounted ? "GET" : "POST";
-    fetch(`${apiBase}/visits`, { method })
+    const fetchOpts =
+      method === "POST"
+        ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ referrer: document.referrer || "Direct" }),
+          }
+        : { method: "GET" };
+    fetch(`${apiBase}/visits`, fetchOpts)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && typeof data.visits === "number") {
