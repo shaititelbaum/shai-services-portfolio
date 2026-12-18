@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=8" />
+  <link rel="stylesheet" href="assets/css/style.css?v=9" />
 </head>
 <body>
 
@@ -685,7 +685,12 @@
         <div class="certs-grid">
           <a class="cert-card" href="assets/docs/ORT_Singalovsky_Diploma_Redacted.pdf" target="_blank" rel="noopener">
             <div>
-              <div class="cert-issuer" style="color: #34d399;">ORT Singalovsky · Israel</div>
+              <div class="cert-head">
+                <div class="cert-issuer" style="color: #34d399;">ORT Singalovsky · Israel</div>
+                <span class="cert-badge-wrap cert-badge-light">
+                  <img class="cert-badge cert-badge-ort" src="assets/images/certs/ort.svg" alt="ORT Israel Official Emblem" />
+                </span>
+              </div>
               <h3>DevOps Engineer Diploma — Honors (90 Avg / 96 Final)</h3>
             </div>
             <span class="cert-link">View Diploma PDF ↗</span>
@@ -693,7 +698,10 @@
 
           <a class="cert-card" href="https://www.credly.com/badges/ed671d47-11b1-48ce-aef3-c644a7d1aec2" target="_blank" rel="noopener">
             <div>
-              <div class="cert-issuer" style="color: #fbbf24;">Amazon Web Services</div>
+              <div class="cert-head">
+                <div class="cert-issuer" style="color: #fbbf24;">Amazon Web Services</div>
+                <img class="cert-badge" src="assets/images/certs/aws-saa.png" alt="AWS Certified Solutions Architect – Associate Badge" />
+              </div>
               <h3>AWS Certified Solutions Architect – Associate (SAA-C03)</h3>
             </div>
             <span class="cert-link">Verify on Credly ↗</span>
@@ -701,7 +709,10 @@
 
           <a class="cert-card" href="https://www.credly.com/badges/cf0822c4-8aa1-41de-9675-3572c925c05d" target="_blank" rel="noopener">
             <div>
-              <div class="cert-issuer" style="color: #60a5fa;">Linux Foundation · CNCF</div>
+              <div class="cert-head">
+                <div class="cert-issuer" style="color: #60a5fa;">Linux Foundation · CNCF</div>
+                <img class="cert-badge" src="assets/images/certs/cka.png" alt="Certified Kubernetes Administrator (CKA) Badge" />
+              </div>
               <h3>Certified Kubernetes Administrator (CKA)</h3>
             </div>
             <span class="cert-link">Verify on Credly ↗</span>
@@ -709,7 +720,10 @@
 
           <a class="cert-card" href="https://www.credly.com/badges/6f2531a1-09c0-4638-9276-b2e148378ff2" target="_blank" rel="noopener">
             <div>
-              <div class="cert-issuer" style="color: #f87171;">Red Hat</div>
+              <div class="cert-head">
+                <div class="cert-issuer" style="color: #f87171;">Red Hat</div>
+                <img class="cert-badge cert-badge-rhcsa" src="assets/images/certs/rhcsa.png" alt="Red Hat Certified System Administrator (RHCSA) Badge" />
+              </div>
               <h3>Red Hat Certified System Administrator (RHCSA)</h3>
             </div>
             <span class="cert-link">Verify on Credly ↗</span>
@@ -719,10 +733,13 @@
         <!-- Independent In-Progress Track Cube -->
         <div class="cert-in-progress-wrap">
           <div class="cert-card cert-card-progress">
-            <div class="cert-progress-left">
-              <div class="cert-issuer" style="color: #a78bfa;">Linux Foundation · CNCF · Currently Pursuing</div>
-              <h3>Certified Kubernetes Security Specialist (CKS)</h3>
-              <p class="cert-progress-desc">Cluster hardening, runtime security (Falco/AppArmor/seccomp), supply-chain security (Trivy/SBOM), and admission control.</p>
+            <div class="cert-progress-main">
+              <img class="cert-badge cert-badge-cks" src="assets/images/certs/cks.png" alt="Certified Kubernetes Security Specialist (CKS) Badge" />
+              <div class="cert-progress-left">
+                <div class="cert-issuer" style="color: #a78bfa;">Linux Foundation · CNCF · Currently Pursuing</div>
+                <h3>Certified Kubernetes Security Specialist (CKS)</h3>
+                <p class="cert-progress-desc">Cluster hardening, runtime security (Falco/AppArmor/seccomp), supply-chain security (Trivy/SBOM), and admission control.</p>
+              </div>
             </div>
             <span class="pill pill-purple">● IN PROGRESS</span>
           </div>
