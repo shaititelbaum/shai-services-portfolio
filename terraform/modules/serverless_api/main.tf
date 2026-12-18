@@ -8,6 +8,10 @@ variable "slack_webhook_url" {
   type      = string
   sensitive = true
 }
+variable "telemetry_api_key" {
+  type      = string
+  sensitive = true
+}
 
 # 1. Single-Table DynamoDB (Always Free Tier — PAY_PER_REQUEST)
 resource "aws_dynamodb_table" "telemetry" {
@@ -103,6 +107,7 @@ resource "aws_lambda_function" "api" {
       DYNAMODB_TABLE_NAME = aws_dynamodb_table.telemetry.name
       ALLOWED_ORIGIN      = var.allowed_origin
       SLACK_WEBHOOK_URL   = var.slack_webhook_url
+      TELEMETRY_API_KEY   = var.telemetry_api_key
     }
   }
 

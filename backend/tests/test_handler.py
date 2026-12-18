@@ -72,6 +72,46 @@ class TestShaiServicesApi(unittest.TestCase):
         self.assertEqual(res["statusCode"], 200)
         mock_table.put_item.assert_not_called()
 
+    def test_telemetry_post_rejects_bad_key(self):
+        with patch.object(api, "TELEMETRY_API_KEY", "super-secret"):
+            res = api.lambda_handler({
+                "httpMethod": "POST",
+                "path": "/telemetry",
+                "headers": {"X-Telemetry-Key": "wrong"},
+                "body": json.dumps({"pi_uptime_sec": 1000}),
+            })
+        self.assertEqual(res["statusCode"], 401)
+
+    def test_telemetry_post_persists_with_valid_key(self):
+        mock_table = MagicMock()
+        with patch.object(api, "TELEMETRY_API_KEY", "super-secret"), patch.object(api, "get_table", return_value=mock_table):
+            res = api.lambda_handler({
+                "httpMethod": "POST",
+                "path": "/telemetry",
+                "headers": {"X-Telemetry-Key": "super-secret"},
+                "body": json.dumps({"pi_uptime_sec": 22832, "nas_uptime_sec": 8744798, "containers_running": 17}),
+            })
+        self.assertEqual(res["statusCode"], 200)
+        self.assertEqual(json.loads(res["body"])["containers_running"], 17)
+        mock_table.put_item.assert_called_once()
+
+    def test_telemetry_get_returns_live_metrics(self):
+        mock_table = MagicMock()
+        mock_table.get_item.return_value = {
+            "Item": {
+                "pi_uptime_sec": 22832,
+                "nas_uptime_sec": 8744798,
+                "containers_running": 17,
+                "updated_at": "2026-12-18T15:00:00+00:00",
+            }
+        }
+        with patch.object(api, "get_table", return_value=mock_table):
+            res = api.lambda_handler({"httpMethod": "GET", "path": "/telemetry"})
+        self.assertEqual(res["statusCode"], 200)
+        body = json.loads(res["body"])
+        self.assertEqual(body["status"], "ok")
+        self.assertEqual(body["nas_uptime_sec"], 8744798)
+
 
 if __name__ == "__main__":
     unittest.main()

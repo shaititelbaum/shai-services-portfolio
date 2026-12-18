@@ -59,6 +59,7 @@ module "serverless_api" {
   allowed_origin      = "https://${var.domain_name}"
   lambda_source_file  = "${path.module}/../backend/lambda_handler.py"
   slack_webhook_url   = var.slack_webhook_url
+  telemetry_api_key   = var.telemetry_api_key
 }
 
 module "github_oidc" {

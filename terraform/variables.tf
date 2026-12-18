@@ -70,3 +70,10 @@ variable "slack_webhook_url" {
   default     = ""
   sensitive   = true
 }
+
+variable "telemetry_api_key" {
+  description = "Shared secret header (X-Telemetry-Key) for authenticated Pi-Edge live uptime heartbeats"
+  type        = string
+  default     = ""
+  sensitive   = true
+}

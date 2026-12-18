@@ -6,7 +6,7 @@
   <title>Shai Tsvi Titelbaum — DevOps &amp; Cloud Infrastructure Engineer | shai.services</title>
   <meta name="description" content="DevOps &amp; Cloud Infrastructure Engineer (AWS SAA-C03, CKA, RHCSA). Bare-metal Linux, AWS EKS &amp; ArgoCD GitOps, Modular Terraform, Prometheus/Grafana Observability, and Hardware-to-Cloud IoT Pipelines." />
   <meta property="og:title" content="Shai Tsvi Titelbaum — DevOps &amp; Cloud Infrastructure Engineer" />
-  <meta property="og:description" content="From bare-metal Linux &amp; dual-mmWave hardware to AWS EKS, ArgoCD GitOps, and Modular Terraform. AWS SAA-C03 · CKA · RHCSA." />
+  <meta property="og:description" content="DevOps &amp; Cloud Engineering Portfolio — AWS EKS &amp; ArgoCD GitOps, Serverless AWS &amp; Cloudflare WAF, Bare-Metal Linux &amp; IaC. AWS SAA-C03 · CKA · RHCSA." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shai.services" />
   <meta property="og:image" content="https://shai.services/assets/images/cover-dogops.jpg" />
@@ -58,7 +58,7 @@
             </div>
             <h1>
               Shai Tsvi Titelbaum<br />
-              <span class="gradient-text">From Raw Wires to AWS EKS.</span>
+              <span class="gradient-text">DevOps &amp; Cloud Engineering Portfolio.</span>
             </h1>
             <p class="hero-sub">
               Hands-on DevOps &amp; SRE engineer certified in <strong>AWS SAA-C03</strong>, <strong>CKA</strong>, and <strong>RHCSA</strong>. I design reproducible Linux, Kubernetes, and AWS cloud infrastructure—backed by live Prometheus/Grafana telemetry, GitOps automation, FinOps guardrails, and zero-trust security.
@@ -107,7 +107,7 @@
               <a href="#project-pi-edge" class="layer-card" style="--layer-color: #10b981;">
                 <div class="layer-top">
                   <span class="layer-tag">Layer 2 · Bare-Metal Linux &amp; SRE</span>
-                  <span class="layer-badge">891 µs IOPS · 13.9w Uptime</span>
+                  <span id="live-pi-uptime-badge" class="layer-badge">891 µs IOPS · 13.9w NAS Uptime</span>
                 </div>
                 <div class="layer-title">Pi-Edge Homelab IaC &amp; Observability</div>
                 <div class="layer-desc">Pi 5 + 3.7TB NFSv4 NAS · Ansible · systemd · Prometheus/Grafana</div>
@@ -127,19 +127,27 @@
           </aside>
         </div>
 
-        <!-- Telemetry KPI Strip -->
+        <!-- Telemetry KPI Strip (6 Symmetrical Cubes: 3x2) -->
         <div class="kpi-strip">
+          <a class="kpi-box kpi-link" href="assets/docs/ORT_Singalovsky_Diploma_Redacted.pdf" target="_blank" rel="noopener">
+            <div class="kpi-val teal">Honors · 90</div>
+            <div class="kpi-label">ORT Singalovsky DevOps Diploma (PDF ↗)</div>
+          </a>
           <div class="kpi-box">
             <div class="kpi-val cyan">3 Certs</div>
-            <div class="kpi-label">AWS SAA-C03 · CKA · RHCSA (CKS in progress)</div>
+            <div class="kpi-label">AWS SAA-C03 · CKA · RHCSA (Credly Verified)</div>
+          </div>
+          <div class="kpi-box kpi-in-progress">
+            <div class="kpi-val purple">CKS · In Progress</div>
+            <div class="kpi-label">Certified Kubernetes Security Specialist</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val blue">96 / 100</div>
             <div class="kpi-label">DogOps AWS EKS &amp; ArgoCD Final Project</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val teal">891 µs</div>
-            <div class="kpi-label">Verified Pi 5 Local Storage Mean Read Latency</div>
+            <div id="live-pi-kpi-val" class="kpi-val teal">891 µs</div>
+            <div id="live-pi-kpi-label" class="kpi-label">Verified Pi 5 Local Storage Mean Read Latency</div>
           </div>
           <div class="kpi-box">
             <div id="live-visits-val" class="kpi-val amber">$0.00 / mo</div>
@@ -398,8 +406,8 @@
                 </p>
                 <div class="metrics-row">
                   <span class="metric-chip"><strong>891 µs</strong> Local Disk Read Wait</span>
-                  <span class="metric-chip"><strong>13.9 Weeks</strong> NAS Uptime</span>
-                  <span class="metric-chip"><strong>~350 io/s</strong> 24/7 Frigate NVR</span>
+                  <span id="live-pi-card-uptime" class="metric-chip"><strong>14.5 Weeks</strong> NAS Uptime</span>
+                  <span id="live-pi-card-containers" class="metric-chip"><strong>17 Containers</strong> Running</span>
                   <span class="metric-chip"><strong>0 Open</strong> WAN Ports</span>
                 </div>
                 <div class="project-links">
@@ -625,10 +633,18 @@
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">03 // VERIFIED CREDENTIALS</div>
-          <h2 class="section-title">Industry Certifications (Credly Verified)</h2>
+          <h2 class="section-title">Industry Certifications &amp; Honors Diploma</h2>
         </div>
 
         <div class="certs-grid">
+          <a class="cert-card" href="assets/docs/ORT_Singalovsky_Diploma_Redacted.pdf" target="_blank" rel="noopener">
+            <div>
+              <div class="cert-issuer" style="color: #34d399;">ORT Singalovsky · Israel</div>
+              <h3>DevOps Engineer Diploma — Honors (90 Avg / 96 Final)</h3>
+            </div>
+            <span class="cert-link">View Diploma PDF ↗</span>
+          </a>
+
           <a class="cert-card" href="https://www.credly.com/badges/ed671d47-11b1-48ce-aef3-c644a7d1aec2" target="_blank" rel="noopener">
             <div>
               <div class="cert-issuer" style="color: #fbbf24;">Amazon Web Services</div>
@@ -652,13 +668,17 @@
             </div>
             <span class="cert-link">Verify on Credly ↗</span>
           </a>
+        </div>
 
-          <div class="cert-card">
-            <div>
-              <div class="cert-issuer" style="color: #a78bfa;">Linux Foundation · CNCF</div>
+        <!-- Independent In-Progress Track Cube -->
+        <div class="cert-in-progress-wrap">
+          <div class="cert-card cert-card-progress">
+            <div class="cert-progress-left">
+              <div class="cert-issuer" style="color: #a78bfa;">Linux Foundation · CNCF · Currently Pursuing</div>
               <h3>Certified Kubernetes Security Specialist (CKS)</h3>
+              <p class="cert-progress-desc">Cluster hardening, runtime security (Falco/AppArmor/seccomp), supply-chain security (Trivy/SBOM), and admission control.</p>
             </div>
-            <span class="cert-link" style="color: var(--text-muted);">In Progress ●</span>
+            <span class="pill pill-purple">● IN PROGRESS</span>
           </div>
         </div>
       </div>
