@@ -1,0 +1,18 @@
+# ==============================================================================
+# $0 LocalStack AWS Emulator for shai.services Serverless Stack
+# Emulates Lambda, API Gateway, DynamoDB, IAM, STS, CloudWatch Logs locally.
+# ==============================================================================
+
+services:
+  localstack:
+    container_name: shai_services_localstack
+    image: localstack/localstack:4.0
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - SERVICES=lambda,apigateway,dynamodb,iam,sts,logs,cloudwatch
+      - DEFAULT_REGION=il-central-1
+      - LAMBDA_EXECUTOR=local
+      - DEBUG=0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

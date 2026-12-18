@@ -90,6 +90,7 @@
       `  <span class="term-cyan">certs --verify</span>    Active certifications (AWS SAA, CKA, RHCSA)\n` +
       `  <span class="term-cyan">projects --status</span> Health summary of all 3 flagship repos\n` +
       `  <span class="term-cyan">stack</span>             Core DevOps / SRE / Cloud toolchain\n` +
+      `  <span class="term-cyan">api --health</span>      Live probe of AWS API Gateway -> Lambda\n` +
       `  <span class="term-cyan">uptime</span>            Homelab NAS & edge reliability stats\n` +
       `  <span class="term-cyan">contact</span>           Email, LinkedIn, GitHub & Credly\n` +
       `  <span class="term-cyan">clear</span>             Clear terminal buffer`,
@@ -127,6 +128,31 @@
       `GitHub:   https://github.com/shaititelbaum\n` +
       `LinkedIn: https://linkedin.com/in/shaititelbaum\n` +
       `Credly:   https://www.credly.com/users/shai-tsvi-titelbaum`,
+    "api --health": () => {
+      const apiBase = (window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.apiBaseUrl) || "";
+      if (!apiBase) {
+        return `<span class="term-amber">[LOCALSTACK / PRE-PROD]</span> Set SHAI_API_CONFIG.apiBaseUrl after Terraform AWS apply.`;
+      }
+      setTimeout(async () => {
+        try {
+          const t0 = performance.now();
+          const res = await fetch(`${apiBase}/health`);
+          const data = await res.json();
+          const ms = Math.round(performance.now() - t0);
+          const line = document.createElement("div");
+          line.style.marginBottom = "12px";
+          line.innerHTML = `<span class="term-cyan">[HTTP ${res.status} · ${ms}ms]</span> ${JSON.stringify(data)}`;
+          termOut.appendChild(line);
+          termOut.scrollTop = termOut.scrollHeight;
+        } catch {
+          const line = document.createElement("div");
+          line.style.marginBottom = "12px";
+          line.innerHTML = `<span class="term-amber">[WARN]</span> Could not reach live API endpoint.`;
+          termOut.appendChild(line);
+        }
+      }, 50);
+      return `<span class="term-muted">Probing ${apiBase}/health ...</span>`;
+    },
   };
 
   function runCommand(raw) {
@@ -200,6 +226,71 @@
       el.textContent = `Updated ${updated} · ${data.language || "IaC"}`;
     } catch {
       // Graceful fallback — keep static text
+    }
+  });
+
+  // 6. Live AWS Serverless Visitor Telemetry & Contact Form (API Gateway -> Lambda -> DynamoDB)
+  const apiBase = ((window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.apiBaseUrl) || "").replace(/\/$/, "");
+  const visitsVal = document.getElementById("live-visits-val");
+  const visitsLabel = document.getElementById("live-visits-label");
+
+  if (apiBase && visitsVal) {
+    const alreadyCounted = sessionStorage.getItem("shai_visit_counted");
+    const method = alreadyCounted ? "GET" : "POST";
+    fetch(`${apiBase}/visits`, { method })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data.visits === "number") {
+          sessionStorage.setItem("shai_visit_counted", "1");
+          visitsVal.textContent = `${data.visits.toLocaleString()} Visits`;
+          if (visitsLabel) {
+            visitsLabel.textContent = `Live AWS Lambda + DynamoDB (${data.region || "il-central-1"}) · $0/mo`;
+          }
+        }
+      })
+      .catch(() => {});
+  }
+
+  const contactForm = document.getElementById("contact-form");
+  const contactStatus = document.getElementById("contact-status");
+  const contactSubmit = document.getElementById("contact-submit");
+  contactForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(contactForm);
+    const payload = {
+      name: String(fd.get("name") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      message: String(fd.get("message") || "").trim(),
+      website: String(fd.get("website") || "").trim(),
+    };
+    if (!apiBase) {
+      window.location.href = `mailto:shaittitelbaum@gmail.com?subject=${encodeURIComponent("Portfolio Inquiry from " + payload.name)}&body=${encodeURIComponent(payload.message)}`;
+      return;
+    }
+    contactSubmit.disabled = true;
+    contactStatus.style.color = "var(--accent-cyan)";
+    contactStatus.textContent = "Dispatching to AWS Lambda...";
+    try {
+      const res = await fetch(`${apiBase}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        contactStatus.style.color = "var(--accent-teal)";
+        contactStatus.textContent = "Message persisted to DynamoDB — thanks!";
+        contactForm.reset();
+        showToast("Inquiry delivered via AWS Lambda!");
+      } else {
+        contactStatus.style.color = "var(--accent-amber)";
+        contactStatus.textContent = data.error || "Please check your inputs.";
+      }
+    } catch {
+      contactStatus.style.color = "var(--accent-amber)";
+      contactStatus.textContent = "Network error — please use Copy Email.";
+    } finally {
+      contactSubmit.disabled = false;
     }
   });
 })();

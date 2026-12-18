@@ -131,8 +131,8 @@
             <div class="kpi-label">Verified Pi 5 Local Storage Mean Read Latency</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val amber">$0.00 / mo</div>
-            <div class="kpi-label">Full LocalStack AWS Parity + FinOps Tiering</div>
+            <div id="live-visits-val" class="kpi-val amber">$0.00 / mo</div>
+            <div id="live-visits-label" class="kpi-label">Serverless AWS + Cloudflare WAF FinOps</div>
           </div>
         </div>
       </div>
@@ -499,6 +499,7 @@
             <button class="cmd-chip" type="button" data-cmd="projects --status">projects --status</button>
             <button class="cmd-chip" type="button" data-cmd="uptime">uptime</button>
             <button class="cmd-chip" type="button" data-cmd="stack">stack</button>
+            <button class="cmd-chip" type="button" data-cmd="api --health">api --health</button>
             <button class="cmd-chip" type="button" data-cmd="contact">contact</button>
             <button class="cmd-chip" type="button" data-cmd="clear">clear</button>
           </div>
@@ -653,24 +654,40 @@
     </section>
   </main>
 
-  <!-- Footer / Contact -->
-  <footer class="footer">
+  <!-- Footer / Serverless Contact -->
+  <footer id="contact" class="footer">
     <div class="container">
-      <div class="footer-box">
+      <div class="contact-grid">
         <div>
+          <div class="section-kicker">05 // DIRECT SERVERLESS INQUIRY</div>
           <h3>Let's Talk Infrastructure, Linux, K8s or AWS.</h3>
-          <p class="footer-sub">Open to Junior DevOps / SRE / Cloud Infrastructure roles in Israel. Based in Yavne (Center District).</p>
+          <p class="footer-sub" style="margin-bottom: 18px;">
+            Open to Junior DevOps / SRE / Cloud Infrastructure roles in Israel (Yavne, Center District). Messages sent here hit my live <strong>AWS API Gateway → Lambda → DynamoDB</strong> backend (provisioned via Terraform, guarded by Cloudflare WAF &amp; 5 req/s throttling).
+          </p>
+          <div class="hero-cta" style="margin-bottom: 0;">
+            <button class="btn btn-secondary" type="button" data-copy-email>shaittitelbaum@gmail.com</button>
+            <a class="btn btn-secondary" href="https://linkedin.com/in/shaititelbaum" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/shaititelbaum" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-secondary" href="https://www.credly.com/users/shai-tsvi-titelbaum" target="_blank" rel="noopener">Credly</a>
+          </div>
         </div>
-        <div class="hero-cta" style="margin-bottom: 0;">
-          <button class="btn btn-primary" type="button" data-copy-email>shaittitelbaum@gmail.com</button>
-          <a class="btn btn-secondary" href="https://linkedin.com/in/shaititelbaum" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-secondary" href="https://github.com/shaititelbaum" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-secondary" href="https://www.credly.com/users/shai-tsvi-titelbaum" target="_blank" rel="noopener">Credly</a>
-        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Your Name" required maxlength="100" aria-label="Your Name" />
+            <input type="email" name="email" placeholder="Your Email" required maxlength="160" aria-label="Your Email" />
+          </div>
+          <textarea name="message" rows="3" placeholder="Quick message (role, team, or feedback)..." required maxlength="1500" aria-label="Your Message"></textarea>
+          <div class="form-actions">
+            <button type="submit" id="contact-submit" class="btn btn-primary btn-sm">Send via AWS Lambda →</button>
+            <span id="contact-status" class="form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
       </div>
       <div class="footer-meta">
         <span>© 2026 Shai Tsvi Titelbaum · shai.services</span>
-        <span>Hosted at $0.00/mo · Automated GitHub Actions CI/CD → GitHub Pages (HTTPS)</span>
+        <span>$0.00/mo Architecture · GitHub Pages + Cloudflare WAF + AWS Lambda/DynamoDB (Terraform &amp; OIDC)</span>
       </div>
     </div>
   </footer>
@@ -693,6 +710,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
