@@ -530,6 +530,9 @@ img {
   border-color: rgba(56, 189, 248, 0.7);
   transform: translateY(-1px);
 }
+.project-demo-row {
+  margin-bottom: 10px;
+}
 .repo-dropdown {
   position: relative;
   display: inline-block;
