@@ -58,7 +58,7 @@ jobs:
           python3 - <<'EOF'
           import os, re
           html = open("index.html").read()
-          refs = re.findall(r'(?:src|href|data-lightbox-src)="(assets/[^"]+)"', html)
+          refs = re.findall(r'(?:src|href|data-lightbox-src)="(assets/[^"?]+)', html)
           missing = [r for r in set(refs) if not os.path.exists(r)]
           assert not missing, f"Missing referenced assets: {missing}"
           assert open("CNAME").read().strip() == "shai.services", "Invalid CNAME"
