@@ -383,9 +383,9 @@
       const data = await res.json();
       if (res.ok) {
         contactStatus.style.color = "var(--accent-teal)";
-        contactStatus.textContent = "Message persisted to DynamoDB — thanks!";
+        contactStatus.textContent = "Saved to DynamoDB & pinged Slack — thanks!";
         contactForm.reset();
-        showToast("Inquiry delivered via AWS Lambda!");
+        showToast("Inquiry saved to DynamoDB & sent to Slack!");
       } else {
         contactStatus.style.color = "var(--accent-amber)";
         contactStatus.textContent = data.error || "Please check your inputs.";
