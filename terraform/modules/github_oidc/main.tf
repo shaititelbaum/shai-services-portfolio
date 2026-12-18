@@ -16,6 +16,12 @@ resource "aws_iam_openid_connect_provider" "github" {
   thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1", "1c58a3a8518e8759bf075b76b750d4f2df264fcd"]
 }
 
+locals {
+  repo_parts = split("/", var.github_repository)
+  repo_owner = local.repo_parts[0]
+  repo_name  = local.repo_parts[1]
+}
+
 data "aws_iam_policy_document" "oidc_assume" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
@@ -29,9 +35,12 @@ data "aws_iam_policy_document" "oidc_assume" {
       values   = ["sts.amazonaws.com"]
     }
     condition {
-      test     = "StringEquals"
+      test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/main"]
+      values = [
+        "repo:${local.repo_owner}/${local.repo_name}:ref:refs/heads/main",
+        "repo:${local.repo_owner}@*/${local.repo_name}@*:ref:refs/heads/main",
+      ]
     }
   }
 }
