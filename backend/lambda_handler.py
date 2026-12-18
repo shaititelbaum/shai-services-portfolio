@@ -1,12 +1,15 @@
 """
 shai.services Serverless API (AWS Lambda + API Gateway + DynamoDB)
 Endpoints:
-  - GET  /visits   -> returns current atomic visit count from DynamoDB
-  - POST /visits   -> atomically increments visit count & returns updated count
-  - POST /contact  -> validates & persists recruiter inquiry to DynamoDB (+ optional Slack alert)
-  - GET  /health   -> lightweight health/smoke-test probe for CI/CD
+  - GET  /visits     -> returns current atomic visit count from DynamoDB
+  - POST /visits     -> atomically increments visit count & returns updated count
+  - POST /contact    -> validates & persists recruiter inquiry to DynamoDB (+ optional Slack alert)
+  - GET  /telemetry  -> returns latest live Pi-Edge / NAS uptime heartbeat from DynamoDB
+  - POST /telemetry  -> authenticated Pi-Edge cron heartbeat push (X-Telemetry-Key)
+  - GET  /health     -> lightweight health/smoke-test probe for CI/CD
 """
 import datetime
+import hmac
 import json
 import os
 import re
@@ -18,6 +21,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 TABLE_NAME = os.environ.get("DYNAMODB_TABLE_NAME", "shai-services-telemetry")
 ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "https://shai.services")
 SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
+TELEMETRY_API_KEY = os.environ.get("TELEMETRY_API_KEY", "").strip()
 AWS_ENDPOINT_URL = os.environ.get("AWS_ENDPOINT_URL", "").strip()
 AWS_REGION = os.environ.get("AWS_REGION", os.environ.get("AWS_DEFAULT_REGION", "il-central-1"))
 
@@ -157,6 +161,64 @@ def handle_contact(event: dict) -> dict:
     return response(event, 201, {"status": "received", "id": msg_id})
 
 
+def handle_telemetry(event: dict, method: str) -> dict:
+    table = get_table()
+    if method == "POST":
+        headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
+        provided_key = str(headers.get("x-telemetry-key", "")).strip()
+        if not TELEMETRY_API_KEY or not hmac.compare_digest(provided_key, TELEMETRY_API_KEY):
+            return response(event, 401, {"error": "Unauthorized telemetry key"})
+
+        raw_body = event.get("body") or "{}"
+        try:
+            data = json.loads(raw_body)
+        except json.JSONDecodeError:
+            return response(event, 400, {"error": "Invalid JSON payload"})
+
+        pi_uptime_sec = max(0, int(float(data.get("pi_uptime_sec", 0))))
+        nas_uptime_sec = max(0, int(float(data.get("nas_uptime_sec", 0))))
+        containers_running = max(0, int(float(data.get("containers_running", 0))))
+        now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+        table.put_item(
+            Item={
+                "pk": "TELEMETRY",
+                "sk": "PI_EDGE",
+                "pi_uptime_sec": pi_uptime_sec,
+                "nas_uptime_sec": nas_uptime_sec,
+                "containers_running": containers_running,
+                "updated_at": now_iso,
+            }
+        )
+        return response(
+            event,
+            200,
+            {
+                "status": "updated",
+                "pi_uptime_sec": pi_uptime_sec,
+                "nas_uptime_sec": nas_uptime_sec,
+                "containers_running": containers_running,
+                "updated_at": now_iso,
+            },
+        )
+
+    res = table.get_item(Key={"pk": "TELEMETRY", "sk": "PI_EDGE"})
+    item = res.get("Item")
+    if not item:
+        return response(event, 200, {"status": "empty"})
+    return response(
+        event,
+        200,
+        {
+            "status": "ok",
+            "pi_uptime_sec": int(item.get("pi_uptime_sec", 0)),
+            "nas_uptime_sec": int(item.get("nas_uptime_sec", 0)),
+            "containers_running": int(item.get("containers_running", 0)),
+            "updated_at": str(item.get("updated_at", "")),
+        },
+    )
+
+
 def lambda_handler(event: dict, context=None) -> dict:
     method = (
         event.get("httpMethod")
@@ -177,6 +239,8 @@ def lambda_handler(event: dict, context=None) -> dict:
             return response(event, 200, {"status": "healthy", "service": "shai.services-api", "region": AWS_REGION})
         if path.endswith("/visits"):
             return handle_visits(event, method)
+        if path.endswith("/telemetry"):
+            return handle_telemetry(event, method)
         if path.endswith("/contact") and method == "POST":
             return handle_contact(event)
         return response(event, 404, {"error": f"Route not found: {method} {path}"})

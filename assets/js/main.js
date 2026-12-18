@@ -83,15 +83,28 @@
   const termOut = document.getElementById("term-output");
   const termInput = document.getElementById("term-input");
 
+  let livePiTelemetry = null;
+
+  function formatDurationShort(sec) {
+    if (!sec || sec < 60) return "<1m";
+    const weeks = sec / 604800;
+    if (weeks >= 2) return `${weeks.toFixed(1)}w`;
+    const days = Math.floor(sec / 86400);
+    const hrs = Math.floor((sec % 86400) / 3600);
+    if (days >= 1) return `${days}d ${hrs}h`;
+    const mins = Math.floor((sec % 3600) / 60);
+    return `${hrs}h ${mins}m`;
+  }
+
   const COMMANDS = {
     help: () =>
       `Available commands:\n` +
       `  <span class="term-cyan">whoami</span>            Engineer profile & location\n` +
-      `  <span class="term-cyan">certs --verify</span>    Active certifications (AWS SAA, CKA, RHCSA)\n` +
-      `  <span class="term-cyan">projects --status</span> Health summary of all 3 flagship repos\n` +
+      `  <span class="term-cyan">certs --verify</span>    Active credentials (ORT Honors, AWS SAA, CKA, RHCSA)\n` +
+      `  <span class="term-cyan">projects --status</span> Health summary of all 4 flagship systems\n` +
       `  <span class="term-cyan">stack</span>             Core DevOps / SRE / Cloud toolchain\n` +
       `  <span class="term-cyan">api --health</span>      Live probe of AWS API Gateway -> Lambda\n` +
-      `  <span class="term-cyan">uptime</span>            Homelab NAS & edge reliability stats\n` +
+      `  <span class="term-cyan">uptime</span>            Live Pi-Edge & NAS reliability telemetry\n` +
       `  <span class="term-cyan">contact</span>           Email, LinkedIn, GitHub & Credly\n` +
       `  <span class="term-cyan">clear</span>             Clear terminal buffer`,
     whoami: () =>
@@ -101,28 +114,49 @@
       `            Former Technical Field Ops (RT Aerostat Systems) & IDF Combat Squad Leader\n` +
       `Focus:      Linux Internals, Kubernetes/GitOps, Modular Terraform, Observability & FinOps`,
     "certs --verify": () =>
+      `[HONORS  ] <span class="term-cyan">ORT Singalovsky DevOps Engineer Diploma (90 Avg / 96 Final)</span>\n` +
       `[VERIFIED] <span class="term-amber">AWS Certified Solutions Architect – Associate (SAA-C03)</span>\n` +
       `[VERIFIED] <span class="term-cyan">Certified Kubernetes Administrator (CKA)</span>\n` +
       `[VERIFIED] <span class="term-cyan">Red Hat Certified System Administrator (RHCSA)</span>\n` +
       `[IN_PROG ] Certified Kubernetes Security Specialist (CKS)\n` +
       `<span class="term-muted">Credly: https://www.credly.com/users/shai-tsvi-titelbaum</span>`,
     certs: () => COMMANDS["certs --verify"](),
-    "projects --status": () =>
-      `PROJECT                         LAYER                 STATUS     KEY METRIC\n` +
-      `dogops-{infra,gitops,app}       AWS EKS + ArgoCD      <span class="term-cyan">HEALTHY</span>    6/6 Apps Synced · Grade 96\n` +
-      `pi-edge-homelab-iac             Bare-Metal + Ansible  <span class="term-cyan">HEALTHY</span>    891 us Local IOPS · 13.9w NAS\n` +
-      `smarthome-iot-aws-pipeline      ESP32-S3 -> AWS       <span class="term-cyan">HEALTHY</span>    4 Nodes · 128 Entities · $0 LocalStack`,
+    "projects --status": () => {
+      const nasStr = livePiTelemetry ? `${formatDurationShort(livePiTelemetry.nas_uptime_sec)} NAS (Live)` : "14.5w NAS";
+      return (
+        `PROJECT                         LAYER                 STATUS     KEY METRIC\n` +
+        `shai-services-portfolio         AWS + Cloudflare WAF  <span class="term-cyan">LIVE</span>       $0/mo · WAF 403 · Keyless OIDC\n` +
+        `dogops-{infra,gitops,app}       AWS EKS + ArgoCD      <span class="term-cyan">HEALTHY</span>    6/6 Apps Synced · Grade 96\n` +
+        `pi-edge-homelab-iac             Bare-Metal + Ansible  <span class="term-cyan">LIVE</span>       891 us IOPS · ${nasStr}\n` +
+        `smarthome-iot-aws-pipeline      ESP32-S3 -> AWS       <span class="term-cyan">HEALTHY</span>    4 Nodes · 128 Entities · $0 LocalStack`
+      );
+    },
     projects: () => COMMANDS["projects --status"](),
     stack: () =>
-      `Cloud & IaC:      AWS (EKS, VPC, RDS, Kinesis, DynamoDB, S3, IAM, SSM, CW), Terraform, Terragrunt, Ansible\n` +
+      `Cloud & IaC:      AWS (EKS, VPC, RDS, Lambda, API GW, Kinesis, DynamoDB, S3, IAM/OIDC), Terraform, Terragrunt, Ansible\n` +
       `K8s & GitOps:     Kubernetes, ArgoCD, Helm, Karpenter, KEDA, External Secrets Operator, Docker\n` +
-      `Observability:    Prometheus, Grafana, Tempo (OTel), Node Exporter, cAdvisor, CloudWatch, Slack\n` +
+      `Observability:    Prometheus, Grafana, Tempo (OTel), Fluent Bit, Node Exporter, cAdvisor, CloudWatch, Slack\n` +
       `Security & Net:   Gitleaks, Checkov, Tailscale, WireGuard, iptables NAT, systemd, Cloudflare WAF\n` +
       `Automation:       Python (boto3, asyncio), Bash, GitHub Actions CI/CD, ESPHome (ESP-IDF)`,
-    uptime: () =>
-      `smpi (Raspberry Pi 5 8GB)  | local mmcblk0 read wait: <span class="term-cyan">891 us (&lt;1ms)</span> | UPS: 1000VA/600W\n` +
-      `TNAS-41C0 (3.7TB RAID+SSD) | uptime: <span class="term-cyan">13.9 weeks</span> | Frigate NVR write: ~350 io/s @ 9-14ms\n` +
-      `Backup Tier 3              | 1TB SanDisk Extreme Cold USB SSD + mountpoint -q guard`,
+    uptime: () => {
+      if (livePiTelemetry) {
+        const piStr = formatDurationShort(livePiTelemetry.pi_uptime_sec);
+        const nasStr = formatDurationShort(livePiTelemetry.nas_uptime_sec);
+        const updated = livePiTelemetry.updated_at
+          ? new Date(livePiTelemetry.updated_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
+          : "live";
+        return (
+          `smpi (Raspberry Pi 5 8GB)  | uptime: <span class="term-cyan">${piStr}</span> | containers: <span class="term-cyan">${livePiTelemetry.containers_running} running</span> | mmcblk0: 891 us\n` +
+          `TNAS-41C0 (3.7TB RAID+SSD) | uptime: <span class="term-cyan">${nasStr}</span> | Frigate NVR write: ~350 io/s @ 9-14ms\n` +
+          `<span class="term-muted">Source: Live outbound Pi cron heartbeat -> AWS Lambda/DynamoDB (synced ${updated})</span>`
+        );
+      }
+      return (
+        `smpi (Raspberry Pi 5 8GB)  | local mmcblk0 read wait: <span class="term-cyan">891 us (&lt;1ms)</span> | UPS: 1000VA/600W\n` +
+        `TNAS-41C0 (3.7TB RAID+SSD) | uptime: <span class="term-cyan">14.5 weeks</span> | Frigate NVR write: ~350 io/s @ 9-14ms\n` +
+        `Backup Tier 3              | 1TB SanDisk Extreme Cold USB SSD + mountpoint -q guard`
+      );
+    },
     contact: () =>
       `Email:    <span class="term-cyan">shaittitelbaum@gmail.com</span>\n` +
       `GitHub:   https://github.com/shaititelbaum\n` +
@@ -246,6 +280,30 @@
           if (visitsLabel) {
             visitsLabel.textContent = `Live AWS Lambda + DynamoDB (${data.region || "il-central-1"}) · $0/mo`;
           }
+        }
+      })
+      .catch(() => {});
+
+    // Live Pi-Edge + TerraMaster NAS Uptime Heartbeat (pushed every 15m from smpi -> AWS Lambda)
+    fetch(`${apiBase}/telemetry`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((t) => {
+        if (!t || t.status !== "ok") return;
+        livePiTelemetry = t;
+        const nasShort = formatDurationShort(t.nas_uptime_sec);
+        const piShort = formatDurationShort(t.pi_uptime_sec);
+        const topoBadge = document.getElementById("live-pi-uptime-badge");
+        if (topoBadge) {
+          topoBadge.textContent = `LIVE · Pi ${piShort} · NAS ${nasShort}`;
+        }
+        const cardUptime = document.getElementById("live-pi-card-uptime");
+        if (cardUptime) {
+          const nasWeeks = (t.nas_uptime_sec / 604800).toFixed(1);
+          cardUptime.innerHTML = `<strong>${nasWeeks} Weeks</strong> Live NAS Uptime`;
+        }
+        const cardContainers = document.getElementById("live-pi-card-containers");
+        if (cardContainers && t.containers_running > 0) {
+          cardContainers.innerHTML = `<strong>${t.containers_running} Containers</strong> Running Live`;
         }
       })
       .catch(() => {});
