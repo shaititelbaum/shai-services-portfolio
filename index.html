@@ -13,25 +13,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=6" />
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
 </head>
 <body>
 
   <!-- Sticky Telemetry Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>shai.services</span>
-        <span class="brand-tag">OPERATIONAL</span>
-      </a>
+      <div class="brand-cluster">
+        <a href="#top" class="brand" id="status-shai-link" title="shai.services — Live AWS il-central-1 + Cloudflare Edge">
+          <span class="status-dot" id="status-shai-dot" aria-hidden="true"></span>
+          <span>shai.services</span>
+          <span class="brand-tag" id="status-shai-tag">OPERATIONAL</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a href="https://dogops.co" target="_blank" rel="noopener" class="brand brand-secondary" id="status-dogops-link" title="Open Live Interactive Demo — dogops.co (AWS il-central-1 + Cloudflare WAF)">
+          <span class="status-dot" id="status-dogops-dot" aria-hidden="true"></span>
+          <span>dogops.co</span>
+          <span class="brand-tag" id="status-dogops-tag">OPERATIONAL</span>
+          <span class="brand-ext" aria-hidden="true">↗</span>
+        </a>
+      </div>
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#projects">Projects</a></li>
-          <li><a href="https://dogops.co" target="_blank" rel="noopener" class="nav-live-demo">Live Demo ↗</a></li>
           <li><a href="#terminal">SRE CLI</a></li>
           <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#background">Stack &amp; Experience</a></li>
+          <li><a href="#background">Experience</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -876,7 +884,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=7"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/config.js?v=8"></script>
+  <script src="assets/js/main.js?v=8"></script>
 </body>
 </html>

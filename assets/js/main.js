@@ -181,29 +181,33 @@
       `LinkedIn: https://linkedin.com/in/shaititelbaum\n` +
       `Credly:   https://www.credly.com/users/shai-tsvi-titelbaum`,
     "api --health": () => {
-      const apiBase = (window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.apiBaseUrl) || "";
+      const apiBase = ((window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.apiBaseUrl) || "").replace(/\/$/, "");
+      const dogopsBase = ((window.SHAI_API_CONFIG && window.SHAI_API_CONFIG.dogopsApiBaseUrl) || "").replace(/\/$/, "");
       if (!apiBase) {
         return `<span class="term-amber">[LOCALSTACK / PRE-PROD]</span> Set SHAI_API_CONFIG.apiBaseUrl after Terraform AWS apply.`;
       }
+      const endpoints = [
+        { label: "shai.services", url: `${apiBase}/health` },
+        ...(dogopsBase ? [{ label: "dogops.co    ", url: `${dogopsBase}/health` }] : []),
+      ];
       setTimeout(async () => {
-        try {
-          const t0 = performance.now();
-          const res = await fetch(`${apiBase}/health`);
-          const data = await res.json();
-          const ms = Math.round(performance.now() - t0);
+        for (const ep of endpoints) {
           const line = document.createElement("div");
-          line.style.marginBottom = "12px";
-          line.innerHTML = `<span class="term-cyan">[HTTP ${res.status} · ${ms}ms]</span> ${JSON.stringify(data)}`;
+          line.style.marginBottom = "10px";
+          try {
+            const t0 = performance.now();
+            const res = await fetch(ep.url);
+            const data = await res.json();
+            const ms = Math.round(performance.now() - t0);
+            line.innerHTML = `<span class="term-cyan">[${ep.label} · HTTP ${res.status} · ${ms}ms]</span> ${JSON.stringify(data)}`;
+          } catch {
+            line.innerHTML = `<span class="term-amber">[${ep.label} · WARN]</span> Could not reach live API endpoint.`;
+          }
           termOut.appendChild(line);
           termOut.scrollTop = termOut.scrollHeight;
-        } catch {
-          const line = document.createElement("div");
-          line.style.marginBottom = "12px";
-          line.innerHTML = `<span class="term-amber">[WARN]</span> Could not reach live API endpoint.`;
-          termOut.appendChild(line);
         }
       }, 50);
-      return `<span class="term-muted">Probing ${apiBase}/health ...</span>`;
+      return `<span class="term-muted">Probing live AWS il-central-1 Lambda /health endpoints (shai.services + dogops.co) ...</span>`;
     },
   };
 
@@ -303,6 +307,35 @@
       }
     }
   }
+
+  // 6a. Real-Time AWS Lambda /health Probes for Navbar OPERATIONAL Badges
+  async function probeServiceHealth(baseUrl, dotId, tagId, linkId, domain) {
+    if (!baseUrl) return;
+    const dot = document.getElementById(dotId);
+    const tag = document.getElementById(tagId);
+    const link = document.getElementById(linkId);
+    if (!dot || !tag) return;
+    try {
+      const t0 = performance.now();
+      const res = await fetch(`${baseUrl}/health`, { cache: "no-store" });
+      const ms = Math.round(performance.now() - t0);
+      if (res.ok) {
+        dot.classList.remove("degraded");
+        tag.classList.remove("degraded");
+        tag.textContent = "OPERATIONAL";
+        if (link) link.title = `${domain} — Verified live via AWS il-central-1 Lambda (${ms}ms)`;
+      } else {
+        throw new Error(`HTTP ${res.status}`);
+      }
+    } catch {
+      dot.classList.add("degraded");
+      tag.classList.add("degraded");
+      tag.textContent = "DEGRADED";
+      if (link) link.title = `${domain} — Health probe unreachable`;
+    }
+  }
+  probeServiceHealth(apiBase, "status-shai-dot", "status-shai-tag", "status-shai-link", "shai.services");
+  probeServiceHealth(dogopsApiBase, "status-dogops-dot", "status-dogops-tag", "status-dogops-link", "dogops.co");
 
   if (apiBase && visitsVal) {
     const alreadyCounted = sessionStorage.getItem("shai_visit_counted");
